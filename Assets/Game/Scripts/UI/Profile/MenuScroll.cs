@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Game.Scripts.UI.Animation;
 using UnityEngine;
@@ -7,50 +8,69 @@ namespace Game.Scripts.UI.Profile
 {
     public class MenuScroll : MonoBehaviour
     {
-        [SerializeField] private int _startPageIndex = 0;
+        [Serializable]
+        private class PageBinding
+        {
+            [SerializeField] private Button _button;
+            [SerializeField] private RectTransform _page;
+
+            public Button Button => _button;
+            public RectTransform Page => _page;
+        }
+
         [SerializeField] private SmoothScroll _scroll;
-        [SerializeField] private List<RectTransform> _pages = new();
+        [SerializeField] private List<PageBinding> _bindings = new();
+        [SerializeField] private int _startPageIndex = 0;
 
-        [Header("Кнопки")]
-        [SerializeField] private Button _settingsButton;
-        [SerializeField] private Button _avatarsButton;
-        [SerializeField] private Button _statsButton;
-
-        private int _currentPageIndex;
+        private int _currentPageIndex = -1;
 
         private void Awake()
         {
-            if (_pages.Count > 0)
+            if (_bindings.Count > 0)
                 OpenPage(_startPageIndex);
         }
 
         private void OnEnable()
         {
-            _settingsButton.onClick.AddListener(() => OpenPage(0));
-            _avatarsButton.onClick.AddListener(() => OpenPage(1));
-            _statsButton.onClick.AddListener(() => OpenPage(2));
+            foreach (var binding in _bindings)
+            {
+                if (binding?.Button != null)
+                    binding.Button.onClick.AddListener(() => SelectBinding(binding));
+            }
         }
 
         private void OnDisable()
         {
-            _settingsButton.onClick.RemoveAllListeners();
-            _avatarsButton.onClick.RemoveAllListeners();
-            _statsButton.onClick.RemoveAllListeners();
+            foreach (var binding in _bindings)
+            {
+                if (binding?.Button != null)
+                    binding.Button.onClick.RemoveListener(() => SelectBinding(binding));
+            }
         }
 
-        private void OpenPage(int index)
+        public void OpenPage(int index)
         {
-            if (index < 0 || index >= _pages.Count)
+            if (index < 0 || index >= _bindings.Count || _bindings[index] == null)
             {
-                Debug.LogWarning($"[MenuScroll] Неверный индекс страницы: {index}. Доступно: 0–{_pages.Count - 1}");
+                Debug.LogWarning(
+                    $"[MenuScroll] Неверный индекс страницы: {index}. Доступно: 0–{_bindings.Count - 1}",
+                    this);
                 return;
             }
 
-            _currentPageIndex = index;
-            ScrollToPage(_currentPageIndex);
+            SelectBinding(_bindings[index]);
         }
 
-        private void ScrollToPage(int pageIndex)
+        private void SelectBinding(PageBinding binding)
+        {
+            if (binding?.Page == null)
+                return;
+
+            _currentPageIndex = _bindings.IndexOf(binding);
+            ScrollToPage(binding.Page);
+        }
+
+        private void ScrollToPage(RectTransform page)
         {
             if (!_scroll || !_scroll.GetScrollRect)
                 return;
@@ -59,13 +79,11 @@ namespace Game.Scripts.UI.Profile
             var content = scrollRect.content;
             var viewport = scrollRect.viewport;
 
-            if (!content || !viewport || pageIndex >= _pages.Count || _pages[pageIndex] == null)
+            if (!content || !viewport || page == null)
                 return;
 
-            var target = _pages[pageIndex];
-
             var targetCenterLocal = content.InverseTransformPoint(
-                target.TransformPoint(target.rect.center));
+                page.TransformPoint(page.rect.center));
 
             var viewportCenterLocal = content.InverseTransformPoint(
                 viewport.TransformPoint(viewport.rect.center));
