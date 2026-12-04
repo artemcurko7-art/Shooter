@@ -53,22 +53,18 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
         {
             Container
                 .Bind<ISubscriber>()
-                .To<CharacterDamageTextPopupHitImpacted>()
+                .To<DamageTextPopupCharacterHitImpacted>()
                 .AsCached()
                 .WithArguments(_camera);
             
             Container
                 .Bind<ISubscriber>()
-                .To<CharacterKnockbackHitImpacted>()
+                .To<KnockbackCharacterHitImpacted>()
                 .AsCached();
         }
         
         private void BindUnit()
         {
-            // Container
-            //     .Bind<ISubscriber>()
-            //     .To<UnitHitImpactedObserver>()
-            //     .AsCached();
         }
     }
 }

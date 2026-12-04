@@ -4,12 +4,12 @@ using UnityEngine;
 
 namespace Game.Scripts.HitImpacted.Character
 {
-    public class CharacterDamageTextPopupHitImpacted : CharacterHitImpactedObserver
+    public class DamageTextPopupCharacterHitImpacted : CharacterHitImpactedObserver
     {
         private readonly DamageTextPopupPool _pool;
         private readonly Camera _mainCamera;
         
-        public CharacterDamageTextPopupHitImpacted(
+        public DamageTextPopupCharacterHitImpacted(
             DamageTextPopupPool pool,
             Camera mainCamera,
             IHitSourceRegistry hitSourceRegistry)

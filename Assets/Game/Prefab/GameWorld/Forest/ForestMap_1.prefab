@@ -147,7 +147,7 @@ GameObject:
   m_Component:
   - component: {fileID: 357517122462119313}
   - component: {fileID: 2369858828260949639}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Border
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -203,7 +203,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 3, z: 100}
+  m_Size: {x: 1, y: 1000, z: 100}
   m_Center: {x: 3.5, y: 1.5, z: 0}
 --- !u!1 &2878609077827963079
 GameObject:
@@ -595,7 +595,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6257492437927383681}
   - component: {fileID: 5244399007974836853}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Border
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -652,7 +652,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 3, z: 100}
+  m_Size: {x: 1, y: 1000, z: 100}
   m_Center: {x: -3.5, y: 1.5, z: 0}
 --- !u!1 &4734452835475337367
 GameObject:
@@ -1488,9 +1488,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 1412377652354331313, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2052574204363768090, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3039041705664386641, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 6130640064842472573, guid: 416274a0a63517c40b315a92856eef88, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Small_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6130640064842472573, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6800356293229332167, guid: 416274a0a63517c40b315a92856eef88, type: 3}
       propertyPath: m_LocalScale.x
@@ -2190,6 +2206,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 2436185659013905490, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390611598062878553, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6216614894304542998, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8508966738302765048, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -2246,6 +2274,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Prop_Stonewall_End_01
       objectReference: {fileID: 0}
+    - target: {fileID: 9033724449187618114, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2264,6 +2296,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 814866895957181191, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5635645407802163084, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7016022830637713196, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -2319,6 +2359,14 @@ PrefabInstance:
     - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Long_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452183885800075456, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2462,6 +2510,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 814866895957181191, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5635645407802163084, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7016022830637713196, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -2517,6 +2573,14 @@ PrefabInstance:
     - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Long_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452183885800075456, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3342,6 +3406,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 814866895957181191, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5635645407802163084, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7016022830637713196, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -3397,6 +3469,14 @@ PrefabInstance:
     - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Long_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452183885800075456, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3974,6 +4054,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 814866895957181191, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5635645407802163084, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7016022830637713196, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -4029,6 +4117,14 @@ PrefabInstance:
     - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Long_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452183885800075456, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4296,6 +4392,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 814866895957181191, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5635645407802163084, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7016022830637713196, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -4351,6 +4455,14 @@ PrefabInstance:
     - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Long_01 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452183885800075456, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4556,9 +4668,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 1612802935249181741, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741553898187031390, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6555307393960895804, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8153918729257342450, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Small_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 8153918729257342450, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8818990689321324360, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
       propertyPath: m_LocalScale.x
@@ -4820,6 +4948,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Pillar_02
       objectReference: {fileID: 0}
+    - target: {fileID: 1502051216878091673, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 2275315288897906467, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -4871,6 +5003,18 @@ PrefabInstance:
     - target: {fileID: 2275315288897906467, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2691958883552372117, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4440108486166978830, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5893592427007128237, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5386,6 +5530,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 814866895957181191, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5635645407802163084, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7016022830637713196, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -5442,6 +5594,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Long_01
       objectReference: {fileID: 0}
+    - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452183885800075456, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5460,6 +5620,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 69026199704592919, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500758539109511632, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5536159765758179634, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8575656375451929698, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -5515,6 +5687,10 @@ PrefabInstance:
     - target: {fileID: 8955701038796510936, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Pillar_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955701038796510936, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5782,6 +5958,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 814866895957181191, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5635645407802163084, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7016022830637713196, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -5837,6 +6021,14 @@ PrefabInstance:
     - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Long_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452183885800075456, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6419,9 +6611,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 1412377652354331313, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2052574204363768090, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3039041705664386641, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 6130640064842472573, guid: 416274a0a63517c40b315a92856eef88, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Small_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6130640064842472573, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6800356293229332167, guid: 416274a0a63517c40b315a92856eef88, type: 3}
       propertyPath: m_LocalScale.x
@@ -7479,6 +7687,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Env_Rock_Small_Pile_02
       objectReference: {fileID: 0}
+    - target: {fileID: 1118155114131449006, guid: e1b4f5f50eebd6441919aab5ea3b042f, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7497,6 +7709,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 69026199704592919, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500758539109511632, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5536159765758179634, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8575656375451929698, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -7553,6 +7777,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Pillar_01
       objectReference: {fileID: 0}
+    - target: {fileID: 8955701038796510936, guid: 43cdd8b9385714841acdce729ae1d7a5, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7574,6 +7802,10 @@ PrefabInstance:
     - target: {fileID: 1502051216878091673, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Pillar_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1502051216878091673, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 2275315288897906467, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
       propertyPath: m_LocalScale.x
@@ -7626,6 +7858,18 @@ PrefabInstance:
     - target: {fileID: 2275315288897906467, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2691958883552372117, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4440108486166978830, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5893592427007128237, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8901,9 +9145,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 1612802935249181741, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741553898187031390, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6555307393960895804, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8153918729257342450, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Small_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 8153918729257342450, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8818990689321324360, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
       propertyPath: m_LocalScale.x
@@ -9475,6 +9735,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Pillar_02
       objectReference: {fileID: 0}
+    - target: {fileID: 1502051216878091673, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 2275315288897906467, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -9526,6 +9790,18 @@ PrefabInstance:
     - target: {fileID: 2275315288897906467, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2691958883552372117, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4440108486166978830, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5893592427007128237, guid: a8ccda94215ece64e860b2311a752e82, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10227,6 +10503,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 814866895957181191, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5635645407802163084, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7016022830637713196, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -10282,6 +10566,14 @@ PrefabInstance:
     - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Long_01 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452183885800075456, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10735,6 +11027,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 2436185659013905490, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390611598062878553, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6216614894304542998, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8508966738302765048, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -10790,6 +11094,10 @@ PrefabInstance:
     - target: {fileID: 9033724449187618114, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_End_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 9033724449187618114, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11367,9 +11675,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 1412377652354331313, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2052574204363768090, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3039041705664386641, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 6130640064842472573, guid: 416274a0a63517c40b315a92856eef88, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Small_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6130640064842472573, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6800356293229332167, guid: 416274a0a63517c40b315a92856eef88, type: 3}
       propertyPath: m_LocalScale.x
@@ -11565,9 +11889,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 1612802935249181741, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741553898187031390, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6555307393960895804, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8153918729257342450, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Small_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 8153918729257342450, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8818990689321324360, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
       propertyPath: m_LocalScale.x
@@ -11828,6 +12168,10 @@ PrefabInstance:
     - target: {fileID: 8596010870747751422, guid: f3f0fef6f816f4641856a0db4dfbb905, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Leaves_Branch_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 8596010870747751422, guid: f3f0fef6f816f4641856a0db4dfbb905, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8935417618775456068, guid: f3f0fef6f816f4641856a0db4dfbb905, type: 3}
       propertyPath: m_LocalScale.x
@@ -12271,6 +12615,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 814866895957181191, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5635645407802163084, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7016022830637713196, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -12326,6 +12678,14 @@ PrefabInstance:
     - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Long_01 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452183885800075456, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12593,6 +12953,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 814866895957181191, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5635645407802163084, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7016022830637713196, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -12648,6 +13016,14 @@ PrefabInstance:
     - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Long_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644362542474681750, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452183885800075456, guid: 0fe68fb18e05a154b8bf44b142482072, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13225,9 +13601,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 1612802935249181741, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741553898187031390, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6555307393960895804, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8153918729257342450, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Small_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 8153918729257342450, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8818990689321324360, guid: e4cdf7c643b856e42aff16e84d6bbb90, type: 3}
       propertyPath: m_LocalScale.x
@@ -13919,6 +14311,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 2436185659013905490, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390611598062878553, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6216614894304542998, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8508966738302765048, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -13974,6 +14378,10 @@ PrefabInstance:
     - target: {fileID: 9033724449187618114, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_End_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 9033724449187618114, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14048,6 +14456,10 @@ PrefabInstance:
     - target: {fileID: 1118155114131449006, guid: e1b4f5f50eebd6441919aab5ea3b042f, type: 3}
       propertyPath: m_Name
       value: SM_Env_Rock_Small_Pile_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1118155114131449006, guid: e1b4f5f50eebd6441919aab5ea3b042f, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14315,9 +14727,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6257492437927383681}
     m_Modifications:
+    - target: {fileID: 1412377652354331313, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2052574204363768090, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3039041705664386641, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 6130640064842472573, guid: 416274a0a63517c40b315a92856eef88, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_Small_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6130640064842472573, guid: 416274a0a63517c40b315a92856eef88, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6800356293229332167, guid: 416274a0a63517c40b315a92856eef88, type: 3}
       propertyPath: m_LocalScale.x
@@ -14451,6 +14879,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 2436185659013905490, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390611598062878553, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6216614894304542998, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8508966738302765048, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -14506,6 +14946,10 @@ PrefabInstance:
     - target: {fileID: 9033724449187618114, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_End_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 9033724449187618114, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14773,6 +15217,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 357517122462119313}
     m_Modifications:
+    - target: {fileID: 2436185659013905490, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390611598062878553, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6216614894304542998, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8508966738302765048, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -14828,6 +15284,10 @@ PrefabInstance:
     - target: {fileID: 9033724449187618114, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
       propertyPath: m_Name
       value: SM_Prop_Stonewall_End_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 9033724449187618114, guid: 351c4bd18b58c5e4791bdd0f6cf59d09, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

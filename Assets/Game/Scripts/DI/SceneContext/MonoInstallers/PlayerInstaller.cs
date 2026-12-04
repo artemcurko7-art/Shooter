@@ -1,6 +1,7 @@
 using Game.Scripts.MV.StatContext;
 using Game.Scripts.PlayerContext;
 using Game.Scripts.PlayerContext.GameInput;
+using Game.Scripts.Service.Subscriber;
 using UnityEngine;
 using YG;
 using Zenject;
@@ -9,7 +10,8 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
 {
     public class PlayerInstaller : MonoInstaller
     {
-        [SerializeField] private LayerMask _layerMaskUnit;
+        [SerializeField] private LayerMask _unitLayerMask;
+        [SerializeField] private LayerMask _lootItemLayerMask;
         [SerializeField] private Player _player;
         [SerializeField] private FixedJoystick _joystick;
         [SerializeField] private float _radius;
@@ -48,7 +50,13 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
             Container
                 .Bind<TrackerUnits>()
                 .AsSingle()
-                .WithArguments(_layerMaskUnit, _radius);
+                .WithArguments(_unitLayerMask, _radius);
+            
+            Container
+                .Bind<ISubscriber>()
+                .To<LootItemCollector>()
+                .AsSingle()
+                .WithArguments(_lootItemLayerMask, _player.transform);
             
             Container
                 .Bind<RotatorToTarget>()
@@ -57,11 +65,6 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
             Container
                 .Bind<CalculationRotatorAngle>()
                 .AsSingle();
-            
-            // Container
-            //     .BindInterfacesAndSelfTo<Health>() // создавать в character stat resolver
-            //     .AsSingle()
-            //     .WithArguments(80, false);
         }
     }
 }

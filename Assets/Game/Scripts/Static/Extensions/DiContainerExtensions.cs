@@ -1,6 +1,7 @@
 ﻿using System;
 using Game.Scripts.Common.Interfaces;
 using Game.Scripts.Configs;
+using Game.Scripts.LootItemContext;
 using Game.Scripts.PassiveAbilityContext.Data;
 using Game.Scripts.PoolMono;
 using Game.Scripts.ProjectileContext;
@@ -32,6 +33,11 @@ namespace Game.Scripts.Static.Extensions
         public static EffectPool InstantiateEffectPool(this DiContainer container, Effect effect)
         {
             return container.Instantiate<EffectPool>(new object[] { effect });
+        }
+        
+        public static LootItemPool InstantiateLootItemPool(this DiContainer container, LootItemConfig config)
+        {
+            return container.Instantiate<LootItemPool>(new object[] { config });
         }
         
         public static IWeaponShooting InstantiateWeaponShooting(this DiContainer container, Type type, IWeaponShootingConfig config, ProjectilePool projectilePool)

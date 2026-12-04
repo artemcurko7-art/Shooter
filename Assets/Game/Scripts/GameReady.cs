@@ -1,4 +1,3 @@
-using Game.Scripts.Service.Subscriber;
 using UnityEngine;
 using YG;
 using Zenject;

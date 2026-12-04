@@ -1,18 +1,14 @@
-using System;
-using Game.Scripts.Equipment.CharacterContext.Type;
 using Game.Scripts.Factory;
+using Game.Scripts.LootItemContext;
 using Game.Scripts.PoolMono;
 using Game.Scripts.PoolMono.Repository.Effect;
+using Game.Scripts.PoolMono.Repository.LootItem;
 using Game.Scripts.PoolMono.Repository.PassiveAbilityView;
 using Game.Scripts.PoolMono.Repository.Projectile;
 using Game.Scripts.PoolMono.Repository.Unit;
-using Game.Scripts.Service.Equipment.CharacterContext;
 using Game.Scripts.Service.Map;
 using Game.Scripts.Service.UnitContext;
-using Game.Scripts.TextPopup;
 using Game.Scripts.UnitContext.Repository;
-using Game.Scripts.UnitContext.Type;
-using Game.Scripts.VFX.Type;
 using UnityEngine;
 using Zenject;
 
@@ -20,6 +16,8 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
 {
     public class PoolMonoInstaller : MonoInstaller
     {
+        [SerializeField] private LootItem _lootItem;
+        
         public override void InstallBindings()
         {
             BindUnit();
@@ -28,6 +26,7 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
             BindPassiveAbilityView();
             BindEffect();
             BindDamageTextPopup();
+            BindLootItem();
         }
 
         private void BindUnit()
@@ -88,6 +87,14 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
         {
             Container
                 .Bind<DamageTextPopupPool>()
+                .AsSingle();
+        }
+
+        private void BindLootItem()
+        {
+            Container
+                .Bind<ILootItemPoolRepository>()
+                .To<LootItemPoolRepository>()
                 .AsSingle();
         }
     }

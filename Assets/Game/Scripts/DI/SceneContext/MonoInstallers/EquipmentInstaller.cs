@@ -81,11 +81,6 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
                 .Bind<IEquipmentData>()
                 .To<EquipmentData>()
                 .AsSingle();
-            
-            Container
-                .Bind<IRarityData>()
-                .To<RarityData>()
-                .AsSingle();
         }
 
         private void BindReplacement()

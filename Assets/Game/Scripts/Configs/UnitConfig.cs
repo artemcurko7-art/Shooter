@@ -54,33 +54,6 @@ namespace Game.Scripts.Configs
             }
         }
         
-        // [SerializeField] private UnitAttackerType _type;
-        // [SerializeField] private UnitStatData[] _statDates;
-        //
-        // public UnitAttackerType Type => _type;
-        // private UnitStatData[] _cachedStatDates;
-        // private Dictionary<StatType, int> _stats;
-        //
-        // public IReadOnlyDictionary<StatType, int> Stats
-        // {
-        //     get
-        //     {
-        //         if (_statDates == null || _statDates.Length == 0)
-        //             return _stats ??= new Dictionary<StatType, int>();
-        //         
-        //         if (_stats == null || _cachedStatDates != _statDates)
-        //         {
-        //             _stats = _statDates
-        //                 .GroupBy(stat => stat.Type)
-        //                 .ToDictionary(type => type.Key, stat => stat.First().Value);
-        //                 
-        //             _cachedStatDates = _statDates;
-        //         }
-        //
-        //         return _stats;
-        //     }
-        // }
-        
         private void OnValidate()
         {
             _layerMask = LayerMask.GetMask(nameof(Unit));

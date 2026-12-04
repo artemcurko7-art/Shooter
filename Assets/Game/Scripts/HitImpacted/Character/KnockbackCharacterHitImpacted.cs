@@ -2,13 +2,13 @@
 
 namespace Game.Scripts.HitImpacted.Character
 {
-    public class CharacterKnockbackHitImpacted : CharacterHitImpactedObserver
+    public class KnockbackCharacterHitImpacted : CharacterHitImpactedObserver
     {
         private const float From = 5;
         private const float To = 0;
         private const float Duration = 0.5f;
         
-        public CharacterKnockbackHitImpacted(IHitSourceRegistry hitSourceRegistry) : base(hitSourceRegistry) { }
+        public KnockbackCharacterHitImpacted(IHitSourceRegistry hitSourceRegistry) : base(hitSourceRegistry) { }
 
         protected override void OnHitImpacted(HitContext hitContext)
         {
