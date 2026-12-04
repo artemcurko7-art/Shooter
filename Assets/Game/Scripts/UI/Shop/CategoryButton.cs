@@ -1,3 +1,4 @@
+using Game.Scripts.UI.Animation;
 using Unity.VisualScripting;
 
 namespace Game.Scripts.UI.Shop
@@ -14,7 +15,7 @@ namespace Game.Scripts.UI.Shop
         [SerializeField] private TMP_Text _name;
         [SerializeField] private GameObject _underline;
         [SerializeField] private Color _disableColor;
-        [SerializeField] private Shop _shop;
+        [SerializeField] private CategoryMenuScroller _scroller;
         [SerializeField] private RectTransform _target;
 
         private Button _button;
@@ -37,8 +38,11 @@ namespace Game.Scripts.UI.Shop
 
         private void OnButtonClick()
         {
-            _shop.RefreshCategory(this);
-            _shop.VerticalScrollMove(_target);
+            if (_scroller == null)
+                return;
+
+            _scroller.RefreshCategory(this);
+            _scroller.VerticalScrollMove(_target);
         }
 
         public void SetActive(bool isActive)
