@@ -1,14 +1,19 @@
-﻿using Game.Scripts.CardContext.AttributeContext;
+﻿using System;
+using Game.Scripts.CardContext.AttributeContext;
 using Game.Scripts.CardContext.Type;
+using Game.Scripts.Damagable;
+using Game.Scripts.HitImpacted;
 using Game.Scripts.PlayerContext;
+using Game.Scripts.WeaponContext;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Game.Scripts.CardContext.Trajectory
 {
     [TrajectoryType(TrajectoryType.Orbital)]
     public class OrbitalTrajectory : ITrajectory
     {
-        private const float MoveSpeed = 100f;
+        private const float MoveSpeed = 30f;
         private const float InitialAngleDeg = 45f;
         private const float MinBounceAngleDeg = 30f;
         private const float MaxBounceAngleDeg = 50f;
@@ -34,7 +39,7 @@ namespace Game.Scripts.CardContext.Trajectory
         {
             _transformable = transformable;
             _transform = transform;
-            _obstacleMask = LayerMask.GetMask("Wall");
+            _obstacleMask = LayerMask.GetMask("Wall", "Unit");
             StartSequence();
         }
         
@@ -96,6 +101,13 @@ namespace Game.Scripts.CardContext.Trajectory
                     _obstacleMask,
                     QueryTriggerInteraction.Ignore))
             {
+                if (hit.collider.TryGetComponent(out IDamageable damageable))
+                {
+                    damageable.TakeDamage(10000);
+                }
+                
+                Debug.Log($"hit : {hit.collider.name}");
+                
                 Vector3 normalXZ = GetFlatNormal(hit.normal, dir);
                 Vector3 touchPos = currentPos + dir * Mathf.Max(0f, hit.distance);
                 Vector3 safePos = touchPos + normalXZ * SafeOffset;

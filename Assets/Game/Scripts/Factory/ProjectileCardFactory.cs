@@ -2,6 +2,8 @@
 using Game.Scripts.CardContext.Registry;
 using Game.Scripts.CardContext.Trajectory;
 using Game.Scripts.CardContext.Type;
+using Game.Scripts.Configs.CardContext;
+using Game.Scripts.MV.StatContext;
 using UnityEngine;
 using Zenject;
 
@@ -18,11 +20,11 @@ namespace Game.Scripts.Factory
             _container = container;
         }
 
-        public ProjectileCard Create(TrajectoryType trajectoryType, ProjectileCard projectileCard)
+        public ProjectileCard Create(ProjectileCardConfig config, DamageStat damage)
         {
-            var view = _container.InstantiatePrefabForComponent<ProjectileCard>(projectileCard, Vector3.zero, Quaternion.identity, null);
-            var trajectory = (ITrajectory)_container.Instantiate(_trajectoryRegistry.Types[trajectoryType], new [] { view.transform });
-            view.Initialize(trajectory);
+            var view = _container.InstantiatePrefabForComponent<ProjectileCard>(config.Projectile, Vector3.zero, Quaternion.identity, null);
+            var trajectory = (ITrajectory)_container.Instantiate(_trajectoryRegistry.Types[config.TrajectoryType], new [] { view.transform });
+            view.Initialize(trajectory, damage);
             
             return view;
         }

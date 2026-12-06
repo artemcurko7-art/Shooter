@@ -1,5 +1,6 @@
 ﻿using Game.Scripts.CardContext;
 using Game.Scripts.Configs;
+using Game.Scripts.Configs.CardContext;
 using UnityEngine;
 using Zenject;
 
@@ -19,7 +20,7 @@ namespace Game.Scripts.Factory
         public CardView Create(CardConfig config, Transform container, int level)
         {
             var view = _container.InstantiatePrefabForComponent<CardView>(_view, Vector3.zero, Quaternion.identity, container);
-            view.Initialize(config.Type, config.Name, config.Icon, config.Description, level);
+            view.Initialize(config, config.Title, config.Icon, config.Description, level);
             
             return view;
         }

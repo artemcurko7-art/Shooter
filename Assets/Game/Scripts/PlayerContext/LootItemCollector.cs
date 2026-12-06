@@ -3,6 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.LootItemContext;
 using Game.Scripts.MV.GameplayLevelContext.Model;
+using Game.Scripts.MV.StatContext;
 using Game.Scripts.Service.Subscriber;
 using UnityEngine;
 
@@ -10,14 +11,16 @@ namespace Game.Scripts.PlayerContext
 {
     public class LootItemCollector : ISubscriber
     {
+        private readonly IMagnetStat _magnet;
         private readonly GameplayLevel _gameplayLevel;
         private readonly LayerMask _layerMask;
         private readonly Transform _transform;
         private readonly Collider[] _colliders = new Collider[128];
         private CancellationTokenSource _cancellationTokenSource;
 
-        public LootItemCollector(GameplayLevel gameplayLevel, LayerMask layerMask, Transform transform)
+        public LootItemCollector(IMagnetStat magnet, GameplayLevel gameplayLevel, LayerMask layerMask, Transform transform)
         {
+            _magnet = magnet;
             _gameplayLevel = gameplayLevel;
             _transform = transform;
             _layerMask = layerMask;
@@ -43,8 +46,8 @@ namespace Game.Scripts.PlayerContext
                 if (token.IsCancellationRequested)
                     return;
                 
-                int hitCount = Physics.OverlapSphereNonAlloc(_transform.position, 5, _colliders, _layerMask);
-                
+                int hitCount = Physics.OverlapSphereNonAlloc(_transform.position, _magnet.Value, _colliders, _layerMask);
+
                 for (int i = 0; i < hitCount; i++)
                 {
                     if (_colliders[i].TryGetComponent(out LootItem lootItem))

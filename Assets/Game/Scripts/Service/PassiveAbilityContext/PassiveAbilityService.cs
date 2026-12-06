@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Game.Scripts.Equipment.CharacterContext;
+using Game.Scripts.Equipment.CharacterContext.Resolver;
 using Game.Scripts.Factory;
 using Game.Scripts.PassiveAbilityContext;
 using Game.Scripts.PassiveAbilityContext.Repository;

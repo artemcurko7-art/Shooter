@@ -11,5 +11,6 @@
         CriticalDamage,
         Distance,
         Radius,
+        Magnet,
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Game.Scripts.CardContext.ButtonContext;
 using Game.Scripts.CardContext.Type;
+using Game.Scripts.Configs.CardContext;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,9 +15,9 @@ namespace Game.Scripts.CardContext
         [SerializeField] private Image _icon;
         [SerializeField] private TMP_Text _description;
         
-        public void Initialize(CardType type, string name, Sprite icon, string description, int level)
+        public void Initialize(CardConfig config, string name, Sprite icon, string description, int level)
         {
-            _button.Initialize(type);
+            _button.Initialize(config);
             _name.text = name;
             _icon.sprite = icon;
             _description.text = description;

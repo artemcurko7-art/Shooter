@@ -1,4 +1,5 @@
 ﻿using Game.Scripts.Equipment.CharacterContext;
+using Game.Scripts.Equipment.CharacterContext.Resolver.Health;
 using Game.Scripts.MV.StatContext.Modifer;
 using Game.Scripts.PassiveAbilityContext.AttributeContext;
 using Game.Scripts.PassiveAbilityContext.Data;
@@ -10,10 +11,10 @@ namespace Game.Scripts.PassiveAbilityContext.Creator
     [PassiveAbilityType(PassiveAbilityType.RegenerationHealth)]
     public class RegenerationHealthPassiveAbilityCreator : IPassiveAbilityCreator
     {
-        private readonly ICharacterHealthResolver _healthResolver;
+        private readonly ICharacterHealthStatResolver _healthResolver;
         private readonly StatModifer _statModifer;
         
-        public RegenerationHealthPassiveAbilityCreator(ICharacterHealthResolver healthResolver, StatModifer statModifer)
+        public RegenerationHealthPassiveAbilityCreator(ICharacterHealthStatResolver healthResolver, StatModifer statModifer)
         {
             _healthResolver = healthResolver;
             _statModifer = statModifer;

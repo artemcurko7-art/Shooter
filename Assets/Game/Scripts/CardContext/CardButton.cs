@@ -1,4 +1,5 @@
 ﻿using Game.Scripts.CardContext.Type;
+using Game.Scripts.Configs.CardContext;
 using Game.Scripts.Service.Card;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,7 +11,7 @@ namespace Game.Scripts.CardContext.ButtonContext
     {
         [SerializeField] private Button _button;
 
-        private CardType _type;
+        private CardConfig _config;
         private CardService _service;
         
         [Inject]
@@ -19,9 +20,9 @@ namespace Game.Scripts.CardContext.ButtonContext
             _service = service;
         }
 
-        public void Initialize(CardType type)
+        public void Initialize(CardConfig config)
         {
-            _type = type;
+            _config = config;
         }
         
         private void OnEnable()
@@ -36,7 +37,7 @@ namespace Game.Scripts.CardContext.ButtonContext
         
         private void OnClick()
         {
-            _service.Select(_type);
+            _service.Select(_config);
         }
     }
 }

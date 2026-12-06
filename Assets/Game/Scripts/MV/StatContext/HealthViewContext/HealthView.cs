@@ -1,5 +1,6 @@
 ﻿using System;
 using Game.Scripts.Equipment.CharacterContext;
+using Game.Scripts.Equipment.CharacterContext.Resolver.Health;
 using UnityEngine;
 using Zenject;
 
@@ -8,7 +9,7 @@ namespace Game.Scripts.MV.StatContext.HealthViewContext
     public abstract class HealthView : MonoBehaviour
     {
         [Inject]
-        public void Construct(ICharacterHealthResolver model)
+        public void Construct(ICharacterHealthStatResolver model)
         {
             Model = model;
             
@@ -16,7 +17,7 @@ namespace Game.Scripts.MV.StatContext.HealthViewContext
             Model.Health.Update();
         }
         
-        protected ICharacterHealthResolver Model { get; private set; }
+        protected ICharacterHealthStatResolver Model { get; private set; }
 
         private void OnDestroy()
         {

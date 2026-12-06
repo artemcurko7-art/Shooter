@@ -5,5 +5,6 @@
         None,
         BasketballBall,
         Boomerang,
+        Magnet,
     }
 }

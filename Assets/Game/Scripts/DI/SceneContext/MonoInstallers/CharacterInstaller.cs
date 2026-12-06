@@ -1,4 +1,7 @@
 ﻿using Game.Scripts.Equipment.CharacterContext;
+using Game.Scripts.Equipment.CharacterContext.Resolver;
+using Game.Scripts.Equipment.CharacterContext.Resolver.Damage;
+using Game.Scripts.Equipment.CharacterContext.Resolver.Health;
 using Game.Scripts.Factory;
 using Game.Scripts.Service.Equipment.CharacterContext;
 using Game.Scripts.SquadContext;
@@ -23,9 +26,19 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
                 .AsSingle();
 
             Container
-                .BindInterfacesTo<CharacterStatResolver>()
-                .AsSingle()
-                .NonLazy();
+                .Bind<ICharacterStatResolver>()
+                .To<CharacterStatResolver>()
+                .AsSingle();
+            
+            Container
+                .Bind<ICharacterHealthStatResolver>()
+                .To<CharacterHealthStatResolver>()
+                .AsSingle();
+            
+            Container
+                .Bind<ICharacterDamageStatResolver>()
+                .To<CharacterDamageStatResolver>()
+                .AsSingle();
         }
     }
 }

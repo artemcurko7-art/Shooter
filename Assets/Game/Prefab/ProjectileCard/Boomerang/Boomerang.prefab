@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8236925366382498503}
   - component: {fileID: 1219320749232957392}
   - component: {fileID: 6085123117022099295}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: boomerang_mt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -95,7 +95,7 @@ GameObject:
   - component: {fileID: 8602998059479526803}
   - component: {fileID: 4903119792755460440}
   - component: {fileID: 3026998349664724048}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Boomerang
   m_TagString: Untagged
   m_Icon: {fileID: 0}

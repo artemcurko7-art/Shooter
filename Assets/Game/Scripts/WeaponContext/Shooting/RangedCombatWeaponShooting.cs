@@ -20,6 +20,7 @@ namespace Game.Scripts.WeaponContext.Shooting
         private CancellationTokenSource _cancellationTokenSource;
         private int _countShoot;
         private bool _canShoot = true;
+        private int _cool;
 
         public RangedCombatWeaponShooting(
             IWeaponShootingConfig config,
@@ -52,7 +53,7 @@ namespace Game.Scripts.WeaponContext.Shooting
         {
             ProjectilePool.SetPrefab(Config.Projectile);
             
-            while (token.IsCancellationRequested == false)
+            while (token.IsCancellationRequested == false)// && _cool == 0)
             {
                 await UniTask.Delay(TimeSpan.FromSeconds(Config.CooldownShoot), cancellationToken: token);
         
@@ -95,6 +96,8 @@ namespace Game.Scripts.WeaponContext.Shooting
                     _countShoot = 0;
                     Reload(token).Forget();
                 }
+                
+                _cool++;
             }
         }
 

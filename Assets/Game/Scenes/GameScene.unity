@@ -3872,7 +3872,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 983
+    m_Bits: 2007
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -4105,6 +4105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e6fc000f7f12ca488009341a18fb4c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _valueMagnet: 5
 --- !u!1 &1032822434
 GameObject:
   m_ObjectHideFlags: 0
@@ -5476,6 +5477,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 427dfbb458304eb581490d5f6cbac057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _button: {fileID: 0}
   _stars:
   - {fileID: 351580930}
   - {fileID: 815532304}

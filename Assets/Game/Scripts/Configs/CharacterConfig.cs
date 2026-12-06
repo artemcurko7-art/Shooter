@@ -82,6 +82,9 @@ namespace Game.Scripts.Configs
             if (_excludedStatTypes.Contains(StatType.Radius) == false)
                 _excludedStatTypes.Add(StatType.Radius);
             
+            if (_excludedStatTypes.Contains(StatType.Magnet) == false)
+                _excludedStatTypes.Add(StatType.Magnet);
+            
             return Enum.GetValues(typeof(StatType))
                 .Cast<StatType>()
                 .Where(statType => Convert.ToInt32(statType) != 0)

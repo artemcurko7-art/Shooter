@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Game.Scripts.CardContext.Type;
-using Game.Scripts.Configs;
+using Game.Scripts.Configs.CardContext;
 using UnityEngine;
 
 namespace Game.Scripts.CardContext.Data
@@ -14,7 +14,7 @@ namespace Game.Scripts.CardContext.Data
         public CardData()
         {
             _configs = Resources.LoadAll<CardConfig>("Configs/Card");
-
+            
             Fill();
         }
 

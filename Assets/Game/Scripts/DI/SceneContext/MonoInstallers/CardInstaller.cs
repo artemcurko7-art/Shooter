@@ -1,5 +1,6 @@
 ﻿using Game.Scripts.CardContext;
 using Game.Scripts.CardContext.Data;
+using Game.Scripts.CardContext.Handler;
 using Game.Scripts.Factory;
 using Game.Scripts.LootItemContext.Data;
 using Game.Scripts.MV.GameplayLevelContext.Model;
@@ -18,6 +19,7 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
         public override void InstallBindings()
         {
             BindCard();
+            BindHandler();
             BindGameplayLevel();
             BindLootItem();
             BindSkill();
@@ -47,6 +49,19 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
                 .WithArguments(_container);
         }
 
+        private void BindHandler()
+        {
+            Container
+                .Bind<ICardHandler>()
+                .To<ProjectileCardHandler>()
+                .AsCached();
+            
+            Container
+                .Bind<ICardHandler>()
+                .To<MagnetCardHandler>()
+                .AsCached();
+        }
+        
         private void BindGameplayLevel()
         {
             Container
