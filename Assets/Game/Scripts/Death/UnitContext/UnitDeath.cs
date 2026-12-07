@@ -26,6 +26,8 @@ namespace Game.Scripts.Death.UnitContext
             
             foreach (var listener in _listeners)
                 listener.Dead -= OnDead;
+            
+            _listeners.Clear();
         }
 
         protected abstract void OnDead(Unit unit);

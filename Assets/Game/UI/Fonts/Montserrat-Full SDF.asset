@@ -6202,7 +6202,7 @@ MonoBehaviour:
       m_Height: 193.90625
       m_HorizontalBearingX: 2.5
       m_HorizontalBearingY: 193.90625
-      m_HorizontalAdvance: 100
+      m_HorizontalAdvance: 183.375
     m_GlyphRect:
       m_X: 3471
       m_Y: 1159
@@ -6217,7 +6217,7 @@ MonoBehaviour:
       m_Height: 195.5625
       m_HorizontalBearingX: 4.984375
       m_HorizontalBearingY: 195.5625
-      m_HorizontalAdvance: 157.34375
+      m_HorizontalAdvance: 183.375
     m_GlyphRect:
       m_X: 2513
       m_Y: 3566
@@ -6232,7 +6232,7 @@ MonoBehaviour:
       m_Height: 195.5625
       m_HorizontalBearingX: 2.5
       m_HorizontalBearingY: 193.90625
-      m_HorizontalAdvance: 156.23438
+      m_HorizontalAdvance: 183.375
     m_GlyphRect:
       m_X: 759
       m_Y: 2823
@@ -6247,7 +6247,7 @@ MonoBehaviour:
       m_Height: 193.90625
       m_HorizontalBearingX: 11.078125
       m_HorizontalBearingY: 193.90625
-      m_HorizontalAdvance: 183.09375
+      m_HorizontalAdvance: 183.375
     m_GlyphRect:
       m_X: 1562
       m_Y: 1829
@@ -6262,7 +6262,7 @@ MonoBehaviour:
       m_Height: 195.5625
       m_HorizontalBearingX: 6.09375
       m_HorizontalBearingY: 193.90625
-      m_HorizontalAdvance: 156.78125
+      m_HorizontalAdvance: 183.375
     m_GlyphRect:
       m_X: 2792
       m_Y: 1859
@@ -6277,7 +6277,7 @@ MonoBehaviour:
       m_Height: 197.21875
       m_HorizontalBearingX: 14.40625
       m_HorizontalBearingY: 195.5625
-      m_HorizontalAdvance: 168.6875
+      m_HorizontalAdvance: 183.375
     m_GlyphRect:
       m_X: 2200
       m_Y: 3233
@@ -6292,7 +6292,7 @@ MonoBehaviour:
       m_Height: 193.90625
       m_HorizontalBearingX: 8.859375
       m_HorizontalBearingY: 193.90625
-      m_HorizontalAdvance: 163.15625
+      m_HorizontalAdvance: 183.375
     m_GlyphRect:
       m_X: 2187
       m_Y: 3442
@@ -6307,7 +6307,7 @@ MonoBehaviour:
       m_Height: 197.21875
       m_HorizontalBearingX: 13.296875
       m_HorizontalBearingY: 195.5625
-      m_HorizontalAdvance: 176.71875
+      m_HorizontalAdvance: 183.375
     m_GlyphRect:
       m_X: 3582
       m_Y: 2484
@@ -6322,7 +6322,7 @@ MonoBehaviour:
       m_Height: 197.21875
       m_HorizontalBearingX: 8.59375
       m_HorizontalBearingY: 195.5625
-      m_HorizontalAdvance: 168.6875
+      m_HorizontalAdvance: 183.375
     m_GlyphRect:
       m_X: 2029
       m_Y: 3255

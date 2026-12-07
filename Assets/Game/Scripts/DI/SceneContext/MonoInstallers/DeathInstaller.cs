@@ -23,6 +23,11 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
                 .Bind<ISubscriber>()
                 .To<LootItemUnitDeath>()
                 .AsSingle();
+            
+            Container
+                .Bind<ISubscriber>()
+                .To<CounterUnitDeath>()
+                .AsSingle();
         }
     }
 }

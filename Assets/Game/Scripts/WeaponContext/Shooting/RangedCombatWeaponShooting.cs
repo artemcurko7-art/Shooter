@@ -43,13 +43,13 @@ namespace Game.Scripts.WeaponContext.Shooting
         public void StartShooting(IAttacker attacker)
         {
             _cancellationTokenSource = new CancellationTokenSource();
-            StartCooldown(attacker, _cancellationTokenSource.Token).Forget();
+            StartAsync(attacker, _cancellationTokenSource.Token).Forget();
             _criticalDamageResolver = new CriticalDamageResolver(attacker.Stats[StatType.CriticalChance].Value);
             
             Debug.Log("Ranged combat");
         }
         
-        private async UniTaskVoid StartCooldown(IAttacker attacker, CancellationToken token)
+        private async UniTaskVoid StartAsync(IAttacker attacker, CancellationToken token)
         {
             ProjectilePool.SetPrefab(Config.Projectile);
             

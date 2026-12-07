@@ -1,10 +1,7 @@
-﻿using System;
-using Game.Scripts.CardContext.AttributeContext;
+﻿using Game.Scripts.CardContext.AttributeContext;
 using Game.Scripts.CardContext.Type;
 using Game.Scripts.Damagable;
-using Game.Scripts.HitImpacted;
 using Game.Scripts.PlayerContext;
-using Game.Scripts.WeaponContext;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -105,8 +102,6 @@ namespace Game.Scripts.CardContext.Trajectory
                 {
                     damageable.TakeDamage(10000);
                 }
-                
-                Debug.Log($"hit : {hit.collider.name}");
                 
                 Vector3 normalXZ = GetFlatNormal(hit.normal, dir);
                 Vector3 touchPos = currentPos + dir * Mathf.Max(0f, hit.distance);
