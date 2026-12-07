@@ -5,16 +5,14 @@
     "Armor": 14.0,
     "MovementSpeed": 13.5,
     "ViewRange": 14.0,
-    "TakenDailyGiftDays": [
-        1
-    ],
+    "TakenDailyGiftDays": [],
     "TakenDailyGiftBoxes": [
         1,
         2,
         3
     ],
     "TotalCollectedGifts": 28,
-    "DailyGiftWeek": 202649,
+    "DailyGiftWeek": 202650,
     "GiftEndTime": 0,
     "Energy": 5,
     "NextEnergyRestoreTime": "",
