@@ -5,12 +5,12 @@ using Game.Scripts.UnitContext;
 
 namespace Game.Scripts.Death.UnitContext
 {
-    public abstract class UnitDeath : ISubscriber
+    public abstract class UnitDeathObserver : ISubscriber
     {
         private readonly IUnitService _unitService;
         private readonly List<Unit> _listeners = new();
 
-        public UnitDeath(IUnitService unitService)
+        public UnitDeathObserver(IUnitService unitService)
         {
             _unitService = unitService;
         }

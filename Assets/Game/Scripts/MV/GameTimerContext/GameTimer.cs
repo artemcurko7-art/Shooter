@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.GameCoreContext.Paused;
+using Game.Scripts.GameCoreContext.Paused.Type;
 using Game.Scripts.Service.Subscriber;
 using UnityEngine;
 
@@ -31,7 +33,10 @@ namespace Game.Scripts.MV.GameTimerContext
             while (token.IsCancellationRequested == false)
             {
                 await UniTask.Delay(TimeSpan.FromSeconds(Second), cancellationToken: token);
-        
+
+                if (GamePaused.Type == GamePausedType.Pause)
+                    continue;
+                
                 if (token.IsCancellationRequested)
                     return;
                 

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using Game.Scripts.GameCoreContext.Paused;
+using Game.Scripts.GameCoreContext.Paused.Type;
 
 namespace Game.Scripts.UnitContext.FSM
 {
@@ -27,6 +29,9 @@ namespace Game.Scripts.UnitContext.FSM
 
         public void Update()
         {
+            if (GamePaused.Type == GamePausedType.Pause)
+                return;
+            
             _currentState?.Update();
         }
     }

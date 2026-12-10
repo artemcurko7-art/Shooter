@@ -3,6 +3,8 @@ using Cysharp.Threading.Tasks;
 using System.Threading;
 using Game.Scripts.Common.Interfaces;
 using Game.Scripts.Equipment.CharacterContext;
+using Game.Scripts.GameCoreContext.Paused;
+using Game.Scripts.GameCoreContext.Paused.Type;
 using Game.Scripts.HitImpacted;
 using Game.Scripts.MV.StatContext.Type;
 using Game.Scripts.PlayerContext;
@@ -56,6 +58,9 @@ namespace Game.Scripts.WeaponContext.Shooting
             while (token.IsCancellationRequested == false)// && _cool == 0)
             {
                 await UniTask.Delay(TimeSpan.FromSeconds(Config.CooldownShoot), cancellationToken: token);
+                
+                if (GamePaused.Type == GamePausedType.Pause)
+                    continue;
         
                 if (token.IsCancellationRequested)
                     return;

@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Game.Scripts.Death.UnitContext
 {
-    public class LootItemUnitDeath : UnitDeath
+    public class LootItemUnitDeath : UnitDeathObserver
     {
         private readonly ILootItemPoolRepository _poolRepository;
         private readonly IRarityData _rarityData;

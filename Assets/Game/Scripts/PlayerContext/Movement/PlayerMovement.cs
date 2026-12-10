@@ -1,4 +1,6 @@
 ﻿using Game.Scripts.Animation;
+using Game.Scripts.GameCoreContext.Paused;
+using Game.Scripts.GameCoreContext.Paused.Type;
 using Game.Scripts.PlayerContext.GameInput;
 using UnityEngine;
 using Zenject;
@@ -28,6 +30,9 @@ namespace Game.Scripts.PlayerContext
 
         private void Update()
         {
+            if (GamePaused.Type == GamePausedType.Pause)
+                return;
+            
             _input.Update();
             _mover.Move(_characterController, _acceleration, _deceleration, _speed);
         }

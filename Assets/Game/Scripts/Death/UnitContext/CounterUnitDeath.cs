@@ -5,7 +5,7 @@ using Game.Scripts.UnitContext;
 
 namespace Game.Scripts.Death.UnitContext
 {
-    public class CounterUnitDeath : UnitDeath
+    public class CounterUnitDeath : UnitDeathObserver
     {
         private readonly MoneyCounter _money;
         private readonly UnitCounter _unit;

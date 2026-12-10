@@ -2,7 +2,7 @@
 
 namespace Game.Scripts.GameCoreContext.Paused
 {
-    public static class GamePause
+    public static class GamePaused
     {
         public static GamePausedType Type { get; private set; }
         

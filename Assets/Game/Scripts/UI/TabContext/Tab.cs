@@ -8,16 +8,14 @@ namespace Game.Scripts.UI.TabContext
     public abstract class Tab : MonoBehaviour
     {
         [SerializeField] private Button _button;
-
-        private TabView[] _views;
-
-        [field: SerializeField]
-        protected List<TabView> Views { get; private set; }
+        
+        [field: SerializeField] protected List<TabView> Views { get; private set; }
+        protected TabView[] CommonViews; // test в дальнейшем подругому написать
 
         [Inject]
         public void Construct(TabView[] views)
         {
-            _views = views;
+            CommonViews = views;
         }
 
         private void OnEnable()
@@ -32,7 +30,7 @@ namespace Game.Scripts.UI.TabContext
 
         protected virtual void OnClick()
         {
-            foreach (var view in _views)
+            foreach (var view in CommonViews)
             {
                 if (!view)
                     continue;

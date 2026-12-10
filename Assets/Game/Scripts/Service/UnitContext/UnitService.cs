@@ -1,6 +1,8 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.GameCoreContext.Paused;
+using Game.Scripts.GameCoreContext.Paused.Type;
 using Game.Scripts.GameWorldContext;
 using Game.Scripts.PlayerContext;
 using Game.Scripts.PoolMono.Repository.Unit;
@@ -52,6 +54,9 @@ namespace Game.Scripts.Service.UnitContext
                 if (_cancellationTokenSource.IsCancellationRequested == false)
                 {
                     await UniTask.Delay(TimeSpan.FromSeconds(waveEntry.Cooldown), cancellationToken: token);
+                    
+                    if (GamePaused.Type == GamePausedType.Pause)
+                        continue;
 
                     foreach (var wave in waveEntry.Waves)
                     {

@@ -2,16 +2,18 @@
 using Game.Scripts.Service.Subscriber;
 using Game.Scripts.Service.UnitContext;
 using Game.Scripts.UnitContext;
+using UnityEngine;
 
 namespace Game.Scripts.MV.GameProgressContext
 {
-    public class GameProgress : IGameProgress, ISubscriber
+    public class GameProgress : IGameProgress, ILevelCompletion, ISubscriber
     {
         private readonly IUnitService _unitService;
         
         private int _value;
         
         public event Action<int> ValueChanged;
+        public event Action LevelCompleted;
 
         public GameProgress(IUnitService unitService)
         {
@@ -29,6 +31,9 @@ namespace Game.Scripts.MV.GameProgressContext
             {
                 _value = Math.Clamp(value, 0, MaxValue);
                 ValueChanged?.Invoke(_value);
+
+                if (Value == MaxValue)
+                    LevelCompleted?.Invoke();
             }
         }
 
