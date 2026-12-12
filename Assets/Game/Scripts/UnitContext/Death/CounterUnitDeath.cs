@@ -6,18 +6,18 @@ namespace Game.Scripts.UnitContext.Death
 {
     public class CounterUnitDeath : UnitDeathObserver
     {
-        private readonly MoneyCounter _money;
+        private readonly CoinCounter _coin;
         private readonly UnitCounter _unit;
         
-        public CounterUnitDeath(MoneyCounter money, UnitCounter unit, IUnitService unitService) : base(unitService)
+        public CounterUnitDeath(CoinCounter coin, UnitCounter unit, IUnitService unitService) : base(unitService)
         {
-            _money = money;
+            _coin = coin;
             _unit = unit;
         }
 
         protected override void OnDead(Unit unit)
         {
-            _money.Increase();
+            _coin.Increase();
             _unit.Increase();
         }
     }

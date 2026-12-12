@@ -32,7 +32,7 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
         private void BindCounter()
         {
             Container
-                .BindInterfacesAndSelfTo<MoneyCounter>()
+                .BindInterfacesAndSelfTo<CoinCounter>()
                 .AsSingle();
             
             Container

@@ -1,5 +1,6 @@
 ﻿using Game.Scripts.Factory;
 using Game.Scripts.ResourceContext;
+using Game.Scripts.ResourceContext.Earned;
 using UnityEngine;
 using Zenject;
 
@@ -15,6 +16,10 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
                 .Bind<ResourceViewFactory>()
                 .AsSingle()
                 .WithArguments(_view);
+
+            Container
+                .BindInterfacesTo<ResourceEarned>()
+                .AsSingle();
         }
     }
 }

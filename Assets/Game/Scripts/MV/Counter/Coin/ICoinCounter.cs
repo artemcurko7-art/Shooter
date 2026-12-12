@@ -1,6 +1,6 @@
 ﻿namespace Game.Scripts.MV.Counter.Money
 {
-    public interface IMoneyCounter : ICounter
+    public interface ICoinCounter : ICounter
     {
         public int Value { get; }
     }

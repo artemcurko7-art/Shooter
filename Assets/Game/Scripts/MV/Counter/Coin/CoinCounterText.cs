@@ -2,12 +2,12 @@
 
 namespace Game.Scripts.MV.Counter.Money
 {
-    public class MoneyCounterText : CounterText
+    public class CoinCounterText : CounterText
     {
-        private IMoneyCounter _model;
+        private ICoinCounter _model;
         
         [Inject]
-        public void Construct(IMoneyCounter model)
+        public void Construct(ICoinCounter model)
         {
             _model = model;
             
