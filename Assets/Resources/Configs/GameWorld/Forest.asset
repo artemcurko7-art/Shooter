@@ -24,3 +24,6 @@ MonoBehaviour:
       <Cooldown>k__BackingField: 0
       <MaxCount>k__BackingField: 1
     <Cooldown>k__BackingField: 0.5
+  <DisplayBackgroundContext>k__BackingField:
+    <Victory>k__BackingField: {fileID: 21300000, guid: 320894183af3ed1439fae373fe2d52d6, type: 3}
+    <Defeat>k__BackingField: {fileID: 21300000, guid: 3d01345a72041f5428cc8d1a3b673e3b, type: 3}

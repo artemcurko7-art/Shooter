@@ -13,7 +13,7 @@ namespace Game.Scripts.MV.GameProgressContext
         private int _value;
         
         public event Action<int> ValueChanged;
-        public event Action LevelCompleted;
+        public event Action Completed;
 
         public GameProgress(IUnitService unitService)
         {
@@ -33,7 +33,7 @@ namespace Game.Scripts.MV.GameProgressContext
                 ValueChanged?.Invoke(_value);
 
                 if (Value == MaxValue)
-                    LevelCompleted?.Invoke();
+                    Completed?.Invoke();
             }
         }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Scripts.MV.StatContext.Type;
+using Game.Scripts.PlayerContext;
 using Game.Scripts.ProjectileContext.Type;
 using Game.Scripts.UnitContext;
 using Game.Scripts.UnitContext.Data;
@@ -56,7 +57,7 @@ namespace Game.Scripts.Configs
         
         private void OnValidate()
         {
-            _layerMask = LayerMask.GetMask(nameof(Unit));
+            _layerMask = LayerMask.GetMask(nameof(Player));
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using Game.Scripts.Configs.CardContext;
+﻿using Game.Scripts.Configs.Card;
 using Game.Scripts.Equipment.CharacterContext.Resolver.Damage;
 using Game.Scripts.Factory;
 using Game.Scripts.MV.StatContext;

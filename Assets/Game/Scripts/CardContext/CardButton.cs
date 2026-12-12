@@ -1,5 +1,5 @@
 ﻿using Game.Scripts.CardContext.Type;
-using Game.Scripts.Configs.CardContext;
+using Game.Scripts.Configs.Card;
 using Game.Scripts.Service.Card;
 using UnityEngine;
 using UnityEngine.UI;

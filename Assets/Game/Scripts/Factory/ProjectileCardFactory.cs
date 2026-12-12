@@ -2,7 +2,7 @@
 using Game.Scripts.CardContext.Registry;
 using Game.Scripts.CardContext.Trajectory;
 using Game.Scripts.CardContext.Type;
-using Game.Scripts.Configs.CardContext;
+using Game.Scripts.Configs.Card;
 using Game.Scripts.MV.StatContext;
 using UnityEngine;
 using Zenject;

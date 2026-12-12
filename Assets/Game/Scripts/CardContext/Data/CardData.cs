@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Game.Scripts.CardContext.Type;
-using Game.Scripts.Configs.CardContext;
+using Game.Scripts.Configs.Card;
 using UnityEngine;
 
 namespace Game.Scripts.CardContext.Data

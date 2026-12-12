@@ -1,6 +1,6 @@
 ﻿using Game.Scripts.CardContext.ButtonContext;
 using Game.Scripts.CardContext.Type;
-using Game.Scripts.Configs.CardContext;
+using Game.Scripts.Configs.Card;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

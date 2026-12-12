@@ -1,6 +1,6 @@
 ﻿using Game.Scripts.CardContext;
 using Game.Scripts.Configs;
-using Game.Scripts.Configs.CardContext;
+using Game.Scripts.Configs.Card;
 using UnityEngine;
 using Zenject;
 

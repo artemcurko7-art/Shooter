@@ -5,6 +5,7 @@ using Game.Scripts.LootItemContext;
 using Game.Scripts.PassiveAbilityContext.Data;
 using Game.Scripts.PoolMono;
 using Game.Scripts.ProjectileContext;
+using Game.Scripts.ResourceContext;
 using Game.Scripts.UnitContext.Creator;
 using Game.Scripts.VFX;
 using Game.Scripts.WeaponContext.Shooting;
@@ -53,6 +54,11 @@ namespace Game.Scripts.Static.Extensions
         public static IAttackerCreator InstantiateAttackerCreator(this DiContainer container, Type type, UnitConfig config)
         {
             return (IAttackerCreator)container.Instantiate(type,new object[] { config });
+        }
+        
+        public static Energy InstantiateEnergy(this DiContainer container, Type type, int maxValue)
+        {
+            return (Energy)container.Instantiate(type,new object[] { maxValue });
         }
     }
 }

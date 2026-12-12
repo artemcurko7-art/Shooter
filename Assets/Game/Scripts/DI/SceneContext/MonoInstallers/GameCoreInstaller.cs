@@ -1,5 +1,7 @@
 ﻿using Game.Scripts.GameCoreContext;
 using Game.Scripts.GameCoreContext.Ended;
+using Game.Scripts.GameCoreContext.Ended.Aggregator;
+using Game.Scripts.GameCoreContext.Ended.Display;
 using Game.Scripts.Service.Subscriber;
 using Game.Scripts.UI.TabContext;
 using UnityEngine;
@@ -9,13 +11,16 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
 {
     public class GameCoreInstaller : MonoInstaller
     {
-        [SerializeField] private DisplayGameCoreEnded _displayEnded;
+        [SerializeField] private DisplayGameEnded _displayEnded;
+        [SerializeField] private DisplayTitleContextGameEnded _displayTitleContext;
+        [SerializeField] private Transform _containerResourceView;
         
         public override void InstallBindings()
         {
             BindPaused();
             BindResumed();
             BindEnded();
+            BindAggregator();
             
             Container
                 .BindInterfacesAndSelfTo<GameCore>() 
@@ -36,24 +41,39 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
         {
             Container
                 .Bind<ISubscriber>()
-                .To<LevelCompletionGameCoreEnded>()
+                .To<LevelCompletionGameEnded>()
                 .AsCached();
             
             Container
                 .Bind<ISubscriber>()
-                .To<PlayerDeathGameCoreEnded>()
+                .To<PlayerDeathGameEnded>()
                 .AsCached();
             
             Container
                 .Bind<ISubscriber>()
-                .To<PausedGameCoreEnded>()
+                .To<PausedGameEnded>()
                 .AsCached();
             
             Container
                 .Bind<ISubscriber>()
-                .To<OpenerDisplayGameCoreEnded>()
+                .To<OpenerDisplayGameEnded>()
                 .AsCached()
                 .WithArguments(_displayEnded);
+        }
+
+        private void BindAggregator()
+        {
+            Container
+                .Bind<ISubscriber>()
+                .To<FilingDisplayGameEndedAggregator>()
+                .AsCached()
+                .WithArguments(_displayEnded, _displayTitleContext);
+
+            Container
+                .Bind<ISubscriber>()
+                .To<ResourceViewRewardDisplayGameEndedAggregator>()
+                .AsCached()
+                .WithArguments(_containerResourceView);
         }
     }
 }

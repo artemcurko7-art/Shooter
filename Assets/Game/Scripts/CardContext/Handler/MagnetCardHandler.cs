@@ -1,4 +1,4 @@
-﻿using Game.Scripts.Configs.CardContext;
+﻿using Game.Scripts.Configs.Card;
 using Game.Scripts.MV.StatContext;
 
 namespace Game.Scripts.CardContext.Handler

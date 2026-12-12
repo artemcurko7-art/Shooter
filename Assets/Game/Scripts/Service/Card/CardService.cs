@@ -3,7 +3,7 @@ using Game.Scripts.CardContext;
 using Game.Scripts.CardContext.Data;
 using Game.Scripts.CardContext.Handler;
 using Game.Scripts.CardContext.Type;
-using Game.Scripts.Configs.CardContext;
+using Game.Scripts.Configs.Card;
 using Game.Scripts.Factory;
 using Game.Scripts.MV.GameplayLevelContext.Model;
 using Game.Scripts.Service.Subscriber;

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Game.Scripts.CardContext.Type;
 using Game.Scripts.Configs;
-using Game.Scripts.Configs.CardContext;
+using Game.Scripts.Configs.Card;
 
 namespace Game.Scripts.CardContext.Data
 {
