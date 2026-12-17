@@ -1,62 +1,94 @@
-﻿using UnityEngine;
+﻿using System.Reflection;
+using Game.Scripts.MV.StatContext;
+using Game.Scripts.MV.StatContext.Type;
+using UnityEngine;
 using YG;
 
 namespace Game.Scripts.UI.Genetic
 {
     public class StatUpgradeSystem : MonoBehaviour
     {
-        [SerializeField] private float _increaseNumber = 0.5f;
+        [SerializeField] private StatsDatabase _statsDatabase;
+        [SerializeField] private AdditionSystem _additionSystem;
 
-        public float IncreaseNumber => _increaseNumber;
+        public float IncreaseNumber => _statsDatabase && _statsDatabase.Count > 0
+                ? _statsDatabase.GetStatAt(0).increaseValue
+                : 0f;
 
-        public static float GetStatValue(string statName)
+        public float GetStatValue(StatType type)
         {
-            return statName switch
-            {
-                "AttackStrength" => YG2.saves.AttackStrength,
-                "CriticalDamage" => YG2.saves.CriticalDamage,
-                "Armor" => YG2.saves.Armor,
-                "MovementSpeed" => YG2.saves.MovementSpeed,
-                "ViewRange" => YG2.saves.ViewRange,
-                _ => 0f
-            };
+            var stat = _statsDatabase.GetStat(type);
+
+            if (stat == null)
+                return 0f;
+
+            if (!TryGetSaveField(stat, out var field))
+                return 0f;
+
+            return (float)field.GetValue(YG2.saves);
         }
 
-        public bool TryIncrease(StatsData.Stat stat, int index)
+        public bool TryIncrease(StatType type, int index)
         {
-            if (stat == null || !GeneticSystem.IsAvailableStat(index))
+            if (!GeneticSystem.IsAvailableStat(index))
                 return false;
 
-            switch (stat.name)
+            var stat = _statsDatabase.GetStat(type);
+
+            if (stat == null)
             {
-                case "AttackStrength":
-                    YG2.saves.AttackStrength += _increaseNumber;
-                    break;
+                Debug.LogWarning(
+                    $"[StatUpgradeSystem] Не найдена характеристика: {type}",
+                    this);
 
-                case "CriticalDamage":
-                    YG2.saves.CriticalDamage += _increaseNumber;
-                    break;
-
-                case "Armor":
-                    YG2.saves.Armor += _increaseNumber;
-                    break;
-
-                case "MovementSpeed":
-                    YG2.saves.MovementSpeed += _increaseNumber;
-                    break;
-
-                case "ViewRange":
-                    YG2.saves.ViewRange += _increaseNumber;
-                    break;
-
-                default:
-                    Debug.LogWarning($"[StatUpgradeSystem] Неизвестная характеристика: {stat.name}", this);
-                    return false;
+                return false;
             }
 
+            if (!TryGetSaveField(stat, out var field))
+                return false;
+
+            var currentValue = (float)field.GetValue(YG2.saves);
+
+            field.SetValue(
+                YG2.saves,
+                currentValue + stat.increaseValue);
+
             YG2.saves.IdSavedStatCount++;
+
+            _additionSystem?.OnStatUpgraded();
+
             YG2.SaveProgress();
+
             return true;
+        }
+
+        private bool TryGetSaveField(
+            StatsDatabase.StatInfo stat,
+            out FieldInfo field)
+        {
+            field = null;
+
+            if (string.IsNullOrEmpty(stat.saveFieldName))
+            {
+                Debug.LogError(
+                    $"[StatUpgradeSystem] Не указано поле сохранения для {stat.type}!",
+                    this);
+
+                return false;
+            }
+
+            field = typeof(SavesYG).GetField(
+                stat.saveFieldName,
+                BindingFlags.Public | BindingFlags.Instance);
+
+            if (field != null && field.FieldType == typeof(float)) return true;
+            Debug.LogError($"[StatUpgradeSystem] Поле '{stat.saveFieldName}' " 
+                           + $"не найдено или не является float!",
+                this);
+
+            field = null;
+            return false;
+
         }
     }
 }

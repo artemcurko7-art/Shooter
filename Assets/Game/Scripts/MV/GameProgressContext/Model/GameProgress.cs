@@ -2,9 +2,8 @@
 using Game.Scripts.Service.Subscriber;
 using Game.Scripts.Service.UnitContext;
 using Game.Scripts.UnitContext;
-using UnityEngine;
 
-namespace Game.Scripts.MV.GameProgressContext
+namespace Game.Scripts.MV.GameProgressContext.Model
 {
     public class GameProgress : IGameProgress, ILevelCompletion, ISubscriber
     {

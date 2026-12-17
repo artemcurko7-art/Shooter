@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87e67d579b57bea499210f78db5d3d53, type: 3}
+  m_Name: StatsDatabase
+  m_EditorClassIdentifier: 
+  _stats:
+  - type: 1
+    id: 1
+    icon: {fileID: 21300000, guid: 9876fcfabd3b2425687da38e45dedbc2, type: 3}
+    increaseValue: 0.5
+    saveFieldName: Health
+  - type: 2
+    id: 2
+    icon: {fileID: 21300000, guid: 413710b631bd5493ebbf1a29b2d82eb3, type: 3}
+    increaseValue: 0.5
+    saveFieldName: Damage
+  - type: 3
+    id: 3
+    icon: {fileID: 21300000, guid: b3d8dbe835c404179842f9f9595f2bf0, type: 3}
+    increaseValue: 0.5
+    saveFieldName: Defence
+  - type: 4
+    id: 4
+    icon: {fileID: 21300000, guid: 3c6f5b7a54bd84489ba7d655c5b7b812, type: 3}
+    increaseValue: 0.5
+    saveFieldName: Speed
+  - type: 5
+    id: 5
+    icon: {fileID: 21300000, guid: 4cbcc4348a15cf44abc592d92aa8faa3, type: 3}
+    increaseValue: 0.5
+    saveFieldName: CriticalChance
+  - type: 6
+    id: 6
+    icon: {fileID: 21300000, guid: 3c6f5b7a54bd84489ba7d655c5b7b812, type: 3}
+    increaseValue: 0.5
+    saveFieldName: CriticalDamage
+  - type: 7
+    id: 7
+    icon: {fileID: 21300000, guid: 5c5dfeda8784a4aaa96643d5caae51d1, type: 3}
+    increaseValue: 0.5
+    saveFieldName: Distance
+  - type: 8
+    id: 8
+    icon: {fileID: 21300000, guid: f4268d9db1c2b4662a75c5ec35f9b852, type: 3}
+    increaseValue: 0.5
+    saveFieldName: Radius
+  - type: 9
+    id: 9
+    icon: {fileID: 21300000, guid: cca5a44c77a564063aa5be1909d3a8dc, type: 3}
+    increaseValue: 0.5
+    saveFieldName: Magnet

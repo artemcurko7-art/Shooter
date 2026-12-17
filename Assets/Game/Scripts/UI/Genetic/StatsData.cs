@@ -1,55 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Game.Scripts.MV.StatContext.Type;
 using UnityEngine;
 
 namespace Game.Scripts.UI.Genetic
 {
-    [CreateAssetMenu(fileName = "StatsData", menuName = "Data/StatsData")]
-    public class StatsData : ScriptableObject
+    [CreateAssetMenu(
+        fileName = "StatData",
+        menuName = "Game/Genetic/Stat Data")]
+    public class StatData : ScriptableObject
     {
-        public List<Stat> Stats = new();
+        [SerializeField] private StatType _type;
+        [SerializeField] private int _id;
+        [SerializeField] private Sprite _icon;
+        [SerializeField] private float _startValue;
+        [SerializeField] private float _increaseValue = 0.5f;
 
-        [Serializable]
-        public class Stat
-        {
-            [Header("Основные данные")]
-            public int id;
-            public string name;
-            public Sprite icon;
-            public int value;
-
-            [Header("Локализация")]
-            public LocalizedName StatNameTranslations = new();
-
-            [Serializable]
-            public class LocalizedName
-            {
-                public string Ru;
-                public string En;
-                public string Tr;
-            }
-
-            public string GetLocalizedName(string languageCode)
-            {
-                if (StatNameTranslations == null)
-                    return name ?? string.Empty;
-
-                return languageCode switch
-                {
-                    "ru" => GetTranslation(StatNameTranslations.Ru),
-                    "tr" => GetTranslation(StatNameTranslations.Tr),
-                    "en" => GetTranslation(StatNameTranslations.En),
-                    _ => GetTranslation(StatNameTranslations.En)
-                };
-            }
-
-            private string GetTranslation(string translation)
-            {
-                if (!string.IsNullOrEmpty(translation))
-                    return translation;
-
-                return name ?? string.Empty;
-            }
-        }
     }
 }
