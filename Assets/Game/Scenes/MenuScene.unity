@@ -34105,7 +34105,6 @@ GameObject:
   - component: {fileID: 714952297}
   - component: {fileID: 714952296}
   - component: {fileID: 714952295}
-  - component: {fileID: 714952294}
   m_Layer: 5
   m_Name: Skins
   m_TagString: Untagged
@@ -34133,18 +34132,6 @@ RectTransform:
   m_AnchoredPosition: {x: 1503.2, y: -45.3}
   m_SizeDelta: {x: 348.2, y: 87.3}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &714952294
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 714952292}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c185ff8486f1784d829ff005271d031, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &714952295
 MonoBehaviour:
   m_ObjectHideFlags: 0

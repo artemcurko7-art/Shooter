@@ -88,22 +88,25 @@ namespace Game.Scripts.UI.Genetic
 
             ValidateCategories();
 
+            var createdStatCount = _scrollController.CreatedStatCount;
+
             foreach (var category in _categories.Where(ValidateCategory))
             {
                 category.Bars.Clear();
-                RestoreCategory(category);
+
+                RestoreCategory(category, createdStatCount);
             }
 
             _isInitialized = true;
-
-            SyncAdditions(_scrollController.CreatedStatCount);
+            SyncAdditions(createdStatCount);
         }
 
         private void ValidateCategories()
         {
             var ids = new HashSet<string>();
 
-            foreach (var category in _categories.Where(category => category != null)
+            foreach (var category in _categories
+                         .Where(category => category != null)
                          .Where(category => !ids.Add(category.CategoryId)))
             {
                 Debug.LogError($"[AdditionSystem] Повторяется CategoryId: {category.CategoryId}", this);
@@ -112,8 +115,7 @@ namespace Game.Scripts.UI.Genetic
 
         private bool ValidateCategory(AdditionCategory category)
         {
-            if (category != null &&
-                !string.IsNullOrEmpty(category.CategoryId) &&
+            if (category != null && !string.IsNullOrEmpty(category.CategoryId) &&
                 category.Data &&
                 category.Prefab &&
                 category.Container)
@@ -125,7 +127,7 @@ namespace Game.Scripts.UI.Genetic
             return false;
         }
 
-        private void RestoreCategory(AdditionCategory category)
+        private void RestoreCategory(AdditionCategory category, int createdStatCount)
         {
             var saves = YG2.saves.SavedAdditions;
             var restoredThresholds = new HashSet<int>();
@@ -144,10 +146,16 @@ namespace Game.Scripts.UI.Genetic
                     continue;
                 }
 
+                if (requiredCount > createdStatCount)
+                    continue;
+
                 if (!restoredThresholds.Add(requiredCount))
                 {
-                    Debug.LogWarning($"[AdditionSystem] Дубликат {category.CategoryId}, " +
-                                     $"RequiredStatCount={requiredCount}.", this);
+                    Debug.LogWarning(
+                        $"[AdditionSystem] Дубликат {category.CategoryId}, " +
+                        $"RequiredStatCount={requiredCount}.",
+                        this);
+
                     continue;
                 }
 
@@ -173,15 +181,9 @@ namespace Game.Scripts.UI.Genetic
 
             createdStatCount = Mathf.Max(0, createdStatCount);
 
-            foreach (var category in _categories)
+            foreach (var category in _categories.Where(ValidateCategory))
             {
-                if (!ValidateCategory(category))
-                    continue;
-
-                var maxRewards = createdStatCount / category.UpgradeInterval;
-
-                CreateMissingAdditions(category, maxRewards);
-
+                CreateMissingAdditions(category, createdStatCount);
                 RefreshCategory(category);
                 RebuildLayout(category);
             }
@@ -189,27 +191,66 @@ namespace Game.Scripts.UI.Genetic
             YG2.SaveProgress();
         }
 
-        private void CreateMissingAdditions(AdditionCategory category, int requiredRewards)
+        private void CreateMissingAdditions(AdditionCategory category, int createdStatCount)
         {
-            requiredRewards = Mathf.Max(0, requiredRewards);
+            var interval = category.UpgradeInterval;
+            var offset = category.UnlockOffset;
+
+            var firstRequiredCount = interval + offset;
+
+            if (createdStatCount < firstRequiredCount)
+                return;
+
+            var maxRewardIndex = (createdStatCount - offset) / interval;
 
             var existingThresholds = new HashSet<int>();
 
-            foreach (var bar in category.Bars.Where(bar => bar)) 
+            foreach (var bar in category.Bars.Where(bar => bar))
                 existingThresholds.Add(bar.RequiredStatCount);
 
-            for (var i = 1; i <= requiredRewards; i++)
+            for (var i = 1; i <= maxRewardIndex; i++)
             {
-                var requiredStatCount =
-                    i * category.UpgradeInterval + category.UnlockOffset;
+                var requiredStatCount = i * interval + offset;
 
-                if (existingThresholds.Contains(requiredStatCount))
+                if (requiredStatCount <= 0 ||
+                    requiredStatCount > createdStatCount)
                     continue;
 
-                if (!category.Data.TryGetRandomReward(out var definition, out var count))
+                if (!existingThresholds.Add(requiredStatCount))
+                    continue;
+
+                var saved = YG2.saves.SavedAdditions.Find(x =>
+                    x != null &&
+                    x.CategoryId == category.CategoryId &&
+                    x.RequiredStatCount == requiredStatCount);
+
+                if (saved != null)
                 {
-                    Debug.LogWarning($"[AdditionSystem] Не удалось получить награду: " 
-                                     + $"{category.CategoryId}.", this);
+                    if (category.Data.TryGetReward(saved.RewardId, out var savedDefinition))
+                    {
+                        CreateBar(category, savedDefinition, Mathf.Max(1, saved.Count),
+                            requiredStatCount, saved.IsClaimed, false);
+
+                        continue;
+                    }
+
+                    Debug.LogWarning(
+                        $"[AdditionSystem] Не найдена сохранённая награда " +
+                        $"{saved.RewardId} для порога {requiredStatCount}.",
+                        this);
+
+                    continue;
+                }
+
+                if (!category.Data.TryGetRandomReward(
+                        out var definition,
+                        out var count))
+                {
+                    Debug.LogWarning(
+                        $"[AdditionSystem] Не удалось получить награду: " +
+                        $"{category.CategoryId}.",
+                        this);
+
                     break;
                 }
 
@@ -220,15 +261,13 @@ namespace Game.Scripts.UI.Genetic
                     Debug.Log(
                         $"[AdditionSystem] New reward | " +
                         $"Category: {category.CategoryId} | " +
-                        $"Reward: {definition.name} | Count: {count} | " +
+                        $"Reward: {definition.name} | " +
+                        $"Count: {count} | " +
                         $"RequiredStatCount: {requiredStatCount}",
                         this);
                 }
 
-                if (CreateBar(category, definition, count, requiredStatCount)) 
-                { 
-                    existingThresholds.Add(requiredStatCount);
-                }
+                CreateBar(category, definition, count, requiredStatCount);
             }
         }
 
@@ -240,19 +279,18 @@ namespace Game.Scripts.UI.Genetic
 
             count = Mathf.Max(1, count);
 
-            var bar = _spawner.Spawn(category.Prefab, category.Container);
+            var bar = _spawner.Spawn(
+                category.Prefab,
+                category.Container);
 
             if (!bar)
                 return false;
 
             bar.Init(this, definition, count, requiredStatCount, isClaimed);
-
             category.Bars.Add(bar);
 
             if (save)
-            {
                 SaveAddition(category, definition, count, requiredStatCount, isClaimed);
-            }
 
             return true;
         }
@@ -355,13 +393,22 @@ namespace Game.Scripts.UI.Genetic
             if (bar.IsLocked || bar.IsClaimed)
                 return false;
 
-            foreach (var category in _categories.Where(category => category != null && category.Bars.Contains(bar)))
+            foreach (var category in _categories.Where(
+                         category => category != null &&
+                                     category.Bars.Contains(bar)))
             {
                 if (!bar.Definition)
                     return false;
 
                 bar.SetClaimed(true);
-                SaveAddition(category, bar.Definition, bar.Count, bar.RequiredStatCount, true);
+
+                SaveAddition(
+                    category,
+                    bar.Definition,
+                    bar.Count,
+                    bar.RequiredStatCount,
+                    true);
+
                 RefreshCategory(category);
                 RebuildLayout(category);
 
@@ -380,10 +427,7 @@ namespace Game.Scripts.UI.Genetic
                 return true;
             }
 
-            Debug.LogWarning(
-                "[AdditionSystem] Не удалось найти категорию награды.",
-                this);
-
+            Debug.LogWarning("[AdditionSystem] Не удалось найти категорию награды.", this);
             return false;
         }
 
