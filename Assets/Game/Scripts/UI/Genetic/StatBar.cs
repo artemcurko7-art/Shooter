@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿
+using Game.Scripts.MV.StatContext.Type;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace Game.Scripts.UI.Genetic
@@ -14,7 +16,7 @@ namespace Game.Scripts.UI.Genetic
         [SerializeField] private Image _darkFrame;
 
         private GeneticSystem _geneticSystem;
-        private StatsData.Stat _stat;
+        private StatType _statType;
         private RectTransform _rectTransform;
 
         public int Index { get; private set; }
@@ -24,21 +26,30 @@ namespace Game.Scripts.UI.Genetic
             _rectTransform = GetComponent<RectTransform>();
         }
 
-        public void Init(GeneticSystem geneticSystem, StatsData.Stat stat, int index)
+        public void Init(GeneticSystem geneticSystem, StatType statType, int index)
         {
             _geneticSystem = geneticSystem;
-            _stat = stat;
+            _statType = statType;
             Index = index;
 
-            if (_icon && stat != null)
-                _icon.sprite = stat.icon;
-
+            RefreshIcon();
             Refresh();
+        }
+
+        private void RefreshIcon()
+        {
+            if (!_icon || !_geneticSystem)
+                return;
+
+            var statInfo = _geneticSystem.Database.GetStat(_statType);
+
+            if (statInfo != null)
+                _icon.sprite = statInfo.icon;
         }
 
         public void Refresh()
         {
-            if (_stat == null)
+            if (_statType == StatType.None)
                 return;
 
             var isAvailable = GeneticSystem.IsAvailableStat(Index);
@@ -78,13 +89,16 @@ namespace Game.Scripts.UI.Genetic
 
         public void OnClick()
         {
-            if (!_geneticSystem || _stat == null)
+            if (!_geneticSystem || _statType == StatType.None)
                 return;
 
             if (!_rectTransform)
                 _rectTransform = GetComponent<RectTransform>();
 
-            _geneticSystem.OpenPreview(_stat, Index, _rectTransform.position);
+            _geneticSystem.OpenPreview(
+                _statType,
+                Index,
+                _rectTransform.position);
         }
     }
 }

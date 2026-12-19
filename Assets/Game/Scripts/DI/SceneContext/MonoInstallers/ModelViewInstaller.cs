@@ -2,6 +2,7 @@
 using Game.Scripts.MV.Counter.Money;
 using Game.Scripts.MV.Counter.Unit;
 using Game.Scripts.MV.GameProgressContext;
+using Game.Scripts.MV.GameProgressContext.Model;
 using Game.Scripts.MV.GameTimerContext;
 using Game.Scripts.MV.GlobalLevelContext.Experience.View;
 using Game.Scripts.MV.GlobalLevelContext.Upped;

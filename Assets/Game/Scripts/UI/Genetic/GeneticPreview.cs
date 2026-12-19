@@ -1,9 +1,10 @@
-﻿using Game.Scripts.UI.Animation;
+﻿
+using Game.Scripts.MV.StatContext.Type;
+using Game.Scripts.UI.Animation;
 using Game.Scripts.UI.Items;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using YG;
 
 namespace Game.Scripts.UI.Genetic
 {
@@ -44,10 +45,15 @@ namespace Game.Scripts.UI.Genetic
         [SerializeField] private Button _takeButton;
 
         private PreviewType _previewType;
-        private StatsData.Stat _stat;
-        private RewardDefinition _addition;
+
+        private StatType _statType = StatType.None;
+
+        private AdditionSystem _additionSystem;
+        private AdditionBar _additionBar;
+
         private int _statIndex = -1;
         private int _count;
+
         private bool _isUpgradeConfirmed;
 
         protected override void OnEnable()
@@ -56,6 +62,9 @@ namespace Game.Scripts.UI.Genetic
 
             if (_openButton)
                 _openButton.onClick.AddListener(OnOpenButtonClick);
+
+            if (_takeButton)
+                _takeButton.onClick.AddListener(OnTakeButtonClick);
         }
 
         protected override void OnDisable()
@@ -64,50 +73,57 @@ namespace Game.Scripts.UI.Genetic
 
             if (_openButton)
                 _openButton.onClick.RemoveListener(OnOpenButtonClick);
+
+            if (_takeButton)
+                _takeButton.onClick.RemoveListener(OnTakeButtonClick);
         }
 
-        public void Open(StatsData.Stat stat, int index, Vector3 startPosition)
+        public void Open(StatType type, int index, Vector3 startPosition)
         {
-            OpenInternal(stat, null, index, 0, startPosition);
+            OpenInternal(type, null, null, null, index, 0, startPosition);
         }
 
-        public void Open(RewardDefinition addition, int count, Vector3 startPosition)
+        public void Open(RewardDefinition addition, int count, 
+            AdditionSystem additionSystem, AdditionBar additionBar, Vector3 startPosition)
         {
-            OpenInternal(null, addition, -1, count, startPosition);
+            OpenInternal(StatType.None, addition, additionSystem, additionBar, -1, count, startPosition);
         }
 
-        private void OpenInternal(
-            StatsData.Stat stat,
-            RewardDefinition addition,
-            int index,
-            int count,
-            Vector3 startPosition)
+        private void OpenInternal(StatType type, RewardDefinition addition, AdditionSystem additionSystem,
+            AdditionBar additionBar, int index, int count, Vector3 startPosition)
         {
-            if (stat == null && !addition)
+            var isStat = type != StatType.None;
+
+            switch (isStat)
             {
-                Debug.LogWarning(
-                    "[GeneticPreview] Не передана характеристика или дополнение.",
-                    this);
-                return;
+                case false when !addition || !additionSystem || !additionBar:
+                    Debug.LogWarning("[GeneticPreview] Не передана характеристика или дополнение.", this);
+                    return;
+                case true when !_geneticSystem:
+                    Debug.LogWarning("[GeneticPreview] Не назначен GeneticSystem.", this);
+                    return;
             }
 
-            if (stat != null && !_geneticSystem)
+            var statInfo = isStat ? _geneticSystem.Database.GetStat(type) : null;
+
+            if (isStat && statInfo == null)
             {
-                Debug.LogWarning("[GeneticPreview] Не назначен GeneticSystem.", this);
+                Debug.LogWarning($"[GeneticPreview] Не найдена характеристика {type} в базе.", this);
                 return;
             }
-
-            var isStat = stat != null;
 
             _previewType = isStat ? PreviewType.Stat : PreviewType.Addition;
-            _stat = stat;
-            _addition = addition;
+            _statType = type;
+            _additionSystem = additionSystem;
+            _additionBar = additionBar;
             _statIndex = index;
             _count = count;
             _isUpgradeConfirmed = false;
 
             if (_statIcon)
-                _statIcon.sprite = isStat ? stat.icon : addition.GetIcon(count);
+            {
+                _statIcon.sprite = isStat ? statInfo.icon : addition.GetIcon(count);
+            }
 
             if (_additionIcon)
             {
@@ -117,9 +133,7 @@ namespace Game.Scripts.UI.Genetic
 
             if (_itemTitle)
             {
-                _itemTitle.text = isStat
-                    ? stat.GetLocalizedName(YG2.lang)
-                    : addition.GetLocalizedName();
+                _itemTitle.text = isStat ? Localization.GetStatName(type) : addition.GetLocalizedName();
             }
 
             if (_mainTitle)
@@ -131,14 +145,13 @@ namespace Game.Scripts.UI.Genetic
             if (_openButtonText && isStat)
                 _openButtonText.text = Localization.GetUpgradeText();
 
-            var originValue = isStat ? GeneticSystem.GetStatValue(stat) : 0f;
+            var originValue = isStat ? _geneticSystem.GetStatValue(type) : 0f;
 
             if (_originStatValue)
             {
                 _originStatValue.gameObject.SetActive(isStat);
 
-                if (isStat)
-                    _originStatValue.text = $"{originValue}+";
+                if (isStat) _originStatValue.text = $"{originValue}+";
             }
 
             if (_targetStatValue)
@@ -155,9 +168,8 @@ namespace Game.Scripts.UI.Genetic
             if (_additionCountText)
             {
                 _additionCountText.gameObject.SetActive(!isStat);
-
-                if (!isStat)
-                    _additionCountText.text = count.ToString();
+                
+                if (!isStat) _additionCountText.text = count.ToString();
             }
 
             SetBarActive(_statTextBar, isStat);
@@ -166,21 +178,22 @@ namespace Game.Scripts.UI.Genetic
             SetBarActive(_additionIconBar, !isStat);
 
             var canUpgrade = isStat && GeneticSystem.IsAvailableStat(index);
-            var canTake = !isStat;
 
             if (_openButton)
             {
                 _openButton.gameObject.SetActive(isStat);
-                _openButton.enabled = canUpgrade;
+                _openButton.interactable = canUpgrade;
                 _openButton.colors = StatusColors.GetColorBlock(canUpgrade);
             }
 
             if (_takeButton)
             {
                 _takeButton.gameObject.SetActive(!isStat);
-                _takeButton.enabled = canTake;
-                _takeButton.colors = StatusColors.GetColorBlock(canUpgrade);
-                ;
+
+                var canTake = !isStat && additionBar && !additionBar.IsLocked && !additionBar.IsClaimed;
+
+                _takeButton.interactable = canTake;
+                _takeButton.colors = StatusColors.GetColorBlock(canTake);
             }
 
             if (_imageBlinker)
@@ -222,14 +235,8 @@ namespace Game.Scripts.UI.Genetic
                 return;
             }
 
-            _transition.Open(
-                _canvasGroup,
-                _rectTransform,
-                startPosition,
-                _scaleEase,
-                _positionEase,
-                _duration,
-                FinishTransition);
+            _transition.Open(_canvasGroup, _rectTransform, startPosition, 
+                _scaleEase, _positionEase, _duration, FinishTransition);
         }
 
         protected override void Hide(bool playEffect)
@@ -243,8 +250,11 @@ namespace Game.Scripts.UI.Genetic
             if (_scrollRect)
                 _scrollRect.enabled = true;
 
-            _stat = null;
-            _addition = null;
+            _statType = StatType.None;
+
+            _additionSystem = null;
+            _additionBar = null;
+
             _statIndex = -1;
             _isUpgradeConfirmed = false;
 
@@ -274,12 +284,15 @@ namespace Game.Scripts.UI.Genetic
                 _openButton.interactable = true;
             }
 
+            if (_takeButton)
+            {
+                _takeButton.gameObject.SetActive(false);
+                _takeButton.interactable = true;
+            }
+
             if (_transition && _canvasGroup && _rectTransform)
             {
-                _transition.Close(
-                    _canvasGroup,
-                    _rectTransform,
-                    FinishTransition);
+                _transition.Close(_canvasGroup, _rectTransform, FinishTransition);
             }
             else
             {
@@ -289,32 +302,56 @@ namespace Game.Scripts.UI.Genetic
 
         private void OnOpenButtonClick()
         {
-            if (_previewType != PreviewType.Stat ||
-                _isUpgradeConfirmed ||
-                _stat == null ||
-                !_geneticSystem)
+            if (_previewType != PreviewType.Stat || _isUpgradeConfirmed 
+                                                 || _statType == StatType.None || !_geneticSystem)
                 return;
 
             if (!GeneticSystem.IsAvailableStat(_statIndex))
             {
-                Debug.LogWarning(
-                    $"[GeneticPreview] Характеристика с индексом {_statIndex} недоступна.",
-                    this);
+                Debug.LogWarning($"[GeneticPreview] Характеристика с индексом {_statIndex} недоступна.", this);
                 return;
             }
 
             _isUpgradeConfirmed = true;
 
-            var stat = _stat;
+            var type = _statType;
             var index = _statIndex;
 
             if (_openButton)
-                _openButton.enabled = false;
+                _openButton.interactable = false;
 
-            _geneticSystem.IncreaseStat(stat, index);
+            _geneticSystem.IncreaseStat(type, index);
 
-            var icon = _previewType == PreviewType.Stat ? _stat.icon : _addition.GetIcon(_count);
-            _effect.Animate(icon, _count, true, _statIcon.transform.position);
+            var statInfo = _geneticSystem.Database.GetStat(type);
+
+            if (_effect && statInfo != null && _statIcon)
+            {
+                _effect.Animate(statInfo.icon, _count, true, _statIcon.transform.position);
+            }
+
+            ClosePreview();
+        }
+
+        private void OnTakeButtonClick()
+        {
+            if (_previewType != PreviewType.Addition || !_additionSystem || !_additionBar)
+                return;
+
+            if (_additionBar.IsLocked || _additionBar.IsClaimed)
+                return;
+
+            if (_takeButton)
+                _takeButton.interactable = false;
+
+            var claimed = _additionSystem.ClaimAddition(_additionBar);
+
+            if (!claimed)
+            {
+                if (_takeButton)
+                    _takeButton.interactable = true;
+
+                return;
+            }
 
             ClosePreview();
         }

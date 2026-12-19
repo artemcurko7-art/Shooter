@@ -8,11 +8,12 @@ namespace Game.Scripts.UI.Adventure
 {
     public class EnergyVisualizer : MonoBehaviour
     {
+        private const int DECREASE_COUNT = 1;
+        
         [SerializeField] private TMP_Text _energyCount;
         [SerializeField] private PopEffect _popEffect;
         [SerializeField] private Image _energyImage;
 
-        private int _decreaseCount = 1;
         public bool IsAnimating => _popEffect.IsAnimating;
 
         public void UpdateVisual(int count)
@@ -22,7 +23,7 @@ namespace Game.Scripts.UI.Adventure
 
         public void DisplayPopEffect(Vector3 buttonPosition)
         {
-            _popEffect.Animate(_energyImage.sprite, _decreaseCount, false, buttonPosition);
+            _popEffect.Animate(_energyImage.sprite, DECREASE_COUNT, false, buttonPosition);
         }
     }
 }

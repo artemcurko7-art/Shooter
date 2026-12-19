@@ -1,5 +1,5 @@
-﻿
-using Game.Scripts.UI.Items;
+﻿using Game.Scripts.MV.StatContext;
+using Game.Scripts.MV.StatContext.Type;
 using UnityEngine;
 using YG;
 
@@ -8,13 +8,15 @@ namespace Game.Scripts.UI.Genetic
     public class GeneticSystem : MonoBehaviour
     {
         [Header("Компоненты")]
+        [SerializeField] private StatsDatabase _statsDatabase;
         [SerializeField] private StatUpgradeSystem _statUpgradeSystem;
         [SerializeField] private AdditionSystem _additionSystem;
         [SerializeField] private GeneticScrollController _scrollController;
         [SerializeField] private GeneticPreview _geneticPreview;
 
-        public float IncreaseNumber =>
-            _statUpgradeSystem ? _statUpgradeSystem.IncreaseNumber : 0f;
+        public float IncreaseNumber => _statUpgradeSystem ? _statUpgradeSystem.IncreaseNumber : 0f;
+
+        public StatsDatabase Database => _statsDatabase;
 
         private bool _isInitialized;
 
@@ -29,7 +31,9 @@ namespace Game.Scripts.UI.Genetic
                 return;
 
             RefreshUI();
-            _scrollController.RefreshAndScroll(false);
+
+            if (_scrollController)
+                _scrollController.RefreshAndScroll(false);
         }
 
         private void Initialize()
@@ -37,18 +41,14 @@ namespace Game.Scripts.UI.Genetic
             if (_isInitialized)
                 return;
 
-            if (!_statUpgradeSystem || !_additionSystem || !_scrollController)
+            if (!_statsDatabase || !_statUpgradeSystem || !_additionSystem || !_scrollController)
             {
-                Debug.LogError(
-                    "[GeneticSystem] Не назначены StatUpgradeSystem, AdditionSystem или " +
-                    "GeneticScrollController!",
-                    this);
+                Debug.LogError("[GeneticSystem] Не назначены необходимые зависимости!", this);
                 return;
             }
 
             _additionSystem.Initialize();
             _scrollController.Initialize();
-
             _isInitialized = true;
         }
 
@@ -67,51 +67,52 @@ namespace Game.Scripts.UI.Genetic
             return statId < YG2.saves.IdSavedStatCount;
         }
 
-        public static float GetStatValue(string statName)
+        private int GetStatUpgradeCount(StatType type)
         {
-            return StatUpgradeSystem.GetStatValue(statName);
+            return !_statUpgradeSystem ? 0 : _statUpgradeSystem.GetUpgradeCount(type);
         }
 
-        public static float GetStatValue(StatsData.Stat stat)
+        private bool IsStatUpgradeLimitReached(StatType type)
         {
-            return stat == null ? 0f : GetStatValue(stat.name);
+            return !_statUpgradeSystem || _statUpgradeSystem.IsUpgradeLimitReached(type);
         }
 
-        public void IncreaseStat(string statName)
+        public float GetStatValue(StatType type)
         {
-            if (string.IsNullOrEmpty(statName))
-                return;
-
-            var stat = new StatsData.Stat
-            {
-                name = statName
-            };
-
-            IncreaseStat(stat, YG2.saves.IdSavedStatCount);
+            return !_statUpgradeSystem ? 0f : _statUpgradeSystem.GetStatValue(type);
         }
 
-        public void IncreaseStat(StatsData.Stat stat, int index)
+        public void IncreaseStat(StatType type, int index)
         {
-            if (!_statUpgradeSystem || stat == null)
+            if (!_statUpgradeSystem)
                 return;
 
             if (!IsAvailableStat(index))
             {
-                Debug.LogWarning(
-                    $"[GeneticSystem] Характеристика с индексом {index} недоступна.",
-                    this);
+                Debug.LogWarning($"[GeneticSystem] Характеристика с индексом {index} недоступна.", this);
                 return;
             }
 
-            if (!_statUpgradeSystem.TryIncrease(stat, index))
+            if (IsStatUpgradeLimitReached(type))
+            {
+                Debug.Log(
+                    $"[GeneticSystem] Характеристика {type} достигла " +
+                    $"максимального количества прокачек " +
+                    $"({StatUpgradeSystem.MaxUpgradeCount}).",
+                    this);
+
+                return;
+            }
+
+            if (!_statUpgradeSystem.TryIncrease(type, index))
                 return;
 
             Debug.Log(
-                $"[GeneticSystem] Улучшена характеристика {stat.name}. " +
+                $"[GeneticSystem] Улучшена характеристика {type}. " +
+                $"Прокачек: {GetStatUpgradeCount(type)}/" +
+                $"{StatUpgradeSystem.MaxUpgradeCount}. " +
                 $"Новый индекс: {YG2.saves.IdSavedStatCount}",
                 this);
-
-            _additionSystem?.OnStatUpgraded();
 
             if (!_scrollController)
                 return;
@@ -120,40 +121,25 @@ namespace Game.Scripts.UI.Genetic
             _scrollController.RefreshAndScroll(true);
         }
 
-        public void OpenPreview(StatsData.Stat stat, int index, Vector3 statPosition)
+        public void OpenPreview(StatType type, int index, Vector3 statPosition)
         {
-            if (stat == null || !_geneticPreview)
+            if (!_geneticPreview || !_statsDatabase || _statsDatabase.GetStat(type) == null)
             {
-                Debug.LogWarning(
-                    "[GeneticSystem] Не удалось открыть превью характеристики.",
-                    this);
+                Debug.LogWarning("[GeneticSystem] Не удалось открыть превью характеристики.", this);
                 return;
             }
 
             _geneticPreview.gameObject.SetActive(true);
-            _geneticPreview.Open(stat, index, statPosition);
-        }
-
-        public void OpenPreview(RewardDefinition addition, int count, Vector3 additionPosition)
-        {
-            if (!addition || !_geneticPreview)
-            {
-                Debug.LogWarning(
-                    "[GeneticSystem] Не удалось открыть превью дополнения.",
-                    this);
-                return;
-            }
-
-            _geneticPreview.gameObject.SetActive(true);
-            _geneticPreview.Open(addition, count, additionPosition);
+            _geneticPreview.Open(type, index, statPosition);
         }
 
         private void RefreshUI()
         {
-            if (!_scrollController)
-                return;
+            if (_scrollController)
+                _scrollController.RefreshUI();
 
-            _scrollController.RefreshUI();
+            if (_additionSystem)
+                _additionSystem.RefreshAdditions();
         }
     }
 }

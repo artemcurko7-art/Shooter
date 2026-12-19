@@ -41,7 +41,6 @@ namespace Game.Scripts.UI
 
         private void OnExitButtonClick()
         {
-            Debug.Log("[PreviewBase] Нажата кнопка закрытия (X).");
             ClosePreview(false);
         }
 
@@ -61,8 +60,6 @@ namespace Game.Scripts.UI
             if (!_isOpened || _isTransitionActive)
                 return;
 
-            Debug.Log("[PreviewBase] Запуск закрытия превью.");
-
             _isOpened = false;
             _isTransitionActive = true;
 
@@ -72,7 +69,6 @@ namespace Game.Scripts.UI
         protected void FinishTransition()
         {
             _isTransitionActive = false;
-            Debug.Log("[PreviewBase] Анимация завершена, флаги сброшены.");
         }
 
         protected abstract void Show(Vector3 startPosition);

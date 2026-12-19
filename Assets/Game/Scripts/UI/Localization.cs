@@ -1,3 +1,4 @@
+using Game.Scripts.MV.StatContext.Type;
 using Game.Scripts.UI.Items;
 using YG;
 
@@ -182,6 +183,122 @@ namespace Game.Scripts.UI
                 "en" => "Skin",
                 "tr" => "Kostüm",
                 _ => "Skin"
+            };
+        }
+
+        public static string GetStatName(StatType statType)
+        {
+            return statType switch
+            {
+                StatType.Health => GetHealthTitleText(),
+                StatType.Damage => GetDamageTitleText(),
+                StatType.Defence => GetDefenceTitleText(),
+                StatType.Speed => GetSpeedTitleText(),
+                StatType.CriticalChance => GetCriticalChanceTitleText(),
+                StatType.CriticalDamage => GetCriticalDamageTitleText(),
+                StatType.Distance => GetDistanceTitleText(),
+                StatType.Radius => GetRadiusTitleText(),
+                StatType.Magnet => GetMagnetTitleText(),
+                _ => string.Empty
+            };
+        }
+
+        private static string GetHealthTitleText()
+        {
+            return YG2.lang switch
+            {
+                "ru" => "Здоровье",
+                "en" => "Health",
+                "tr" => "Sağlık",
+                _ => "Health"
+            };
+        }
+
+        private static string GetDamageTitleText()
+        {
+            return YG2.lang switch
+            {
+                "ru" => "Урон",
+                "en" => "Damage",
+                "tr" => "Hasar",
+                _ => "Damage"
+            };
+        }
+
+        private static string GetDefenceTitleText()
+        {
+            return YG2.lang switch
+            {
+                "ru" => "Защита",
+                "en" => "Defence",
+                "tr" => "Savunma",
+                _ => "Defence"
+            };
+        }
+
+        private static string GetSpeedTitleText()
+        {
+            return YG2.lang switch
+            {
+                "ru" => "Скорость",
+                "en" => "Speed",
+                "tr" => "Hız",
+                _ => "Speed"
+            };
+        }
+
+        private static string GetCriticalChanceTitleText()
+        {
+            return YG2.lang switch
+            {
+                "ru" => "Шанс крита",
+                "en" => "Critical chance",
+                "tr" => "Kritik şansı",
+                _ => "Critical chance"
+            };
+        }
+
+        private static string GetCriticalDamageTitleText()
+        {
+            return YG2.lang switch
+            {
+                "ru" => "Критический урон",
+                "en" => "Critical damage",
+                "tr" => "Kritik hasar",
+                _ => "Critical damage"
+            };
+        }
+
+        private static string GetDistanceTitleText()
+        {
+            return YG2.lang switch
+            {
+                "ru" => "Дальность",
+                "en" => "Range",
+                "tr" => "Menzil",
+                _ => "Range"
+            };
+        }
+
+        private static string GetRadiusTitleText()
+        {
+            return YG2.lang switch
+            {
+                "ru" => "Радиус",
+                "en" => "Radius",
+                "tr" => "Yarıçap",
+                _ => "Radius"
+            };
+        }
+
+        private static string GetMagnetTitleText()
+        {
+            return YG2.lang switch
+            {
+                "ru" => "Магнит",
+                "en" => "Magnet",
+                "tr" => "Mıknatıs",
+                _ => "Magnet"
             };
         }
     }
