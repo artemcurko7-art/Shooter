@@ -21,7 +21,7 @@ namespace Game.Scripts.Service.ResourceContext
             Fill();
         }
 
-        public IReadOnlyDictionary<ResourceType, Resource> Resources { get; }
+        public IReadOnlyDictionary<ResourceType, Resource> Resources => _resources;
 
         private void Fill()
         {

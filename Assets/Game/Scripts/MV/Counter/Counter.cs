@@ -19,9 +19,9 @@ namespace Game.Scripts.MV.Counter
             }
         }
 
-        public void Increase()
+        public void Add(int amount)
         {
-            Value++;
+            Value += amount;
         }
     }
 }

@@ -59,6 +59,11 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
                 .To<OpenerDisplayGameEnded>()
                 .AsCached()
                 .WithArguments(_displayEnded);
+
+            Container
+                .Bind<ISubscriber>()
+                .To<GlobalLevelResolverGameEnded>()
+                .AsCached();
         }
 
         private void BindAggregator()

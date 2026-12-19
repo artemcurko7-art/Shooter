@@ -1,6 +1,6 @@
-Authorization v1.023
-EnvirData v1.0031
-Leaderboards v1.01
-Localization v1.02
-ServerTime v1.02
-Storage v1.021
+Authorization v1.024
+EnvirData v1.01
+Leaderboards v1.02
+Localization v1.03
+ServerTime v1.03
+Storage v1.04
