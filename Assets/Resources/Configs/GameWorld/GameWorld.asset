@@ -14,11 +14,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Contexts>k__BackingField:
   - <Type>k__BackingField: 1
-    <Name>k__BackingField: Forest
-    <Maps>k__BackingField:
-    - {fileID: 3608846274069096861, guid: 7d72d246b2806a744990c47ea619e081, type: 3}
-    - {fileID: 6240191241283591140, guid: 73a8148c965032c419cfe27076637fe4, type: 3}
-    - {fileID: 1446930153767648577, guid: 651a5930a5829ba41be6fd3a80d9a5af, type: 3}
+    <Name>k__BackingField: "\u041B\u0435\u0441"
+    <Map>k__BackingField:
+      <Maps>k__BackingField:
+      - {fileID: 3608846274069096861, guid: 7d72d246b2806a744990c47ea619e081, type: 3}
+      - {fileID: 6240191241283591140, guid: 73a8148c965032c419cfe27076637fe4, type: 3}
+      - {fileID: 1446930153767648577, guid: 651a5930a5829ba41be6fd3a80d9a5af, type: 3}
+      <Icon>k__BackingField: {fileID: 21300000, guid: 6e644fcbbb8f3aa48a161ef0cf773063, type: 3}
+      <Difficulty>k__BackingField: 1
+      <HasBoss>k__BackingField: 0
+    <Waves>k__BackingField:
+    - <Waves>k__BackingField:
+      - <Type>k__BackingField: 1
+        <Cooldown>k__BackingField: 1
+        <MaxCount>k__BackingField: 1
+      <Cooldown>k__BackingField: 0
+    <DisplayBackgroundContext>k__BackingField:
+      <Victory>k__BackingField: {fileID: 21300000, guid: 320894183af3ed1439fae373fe2d52d6, type: 3}
+      <Defeat>k__BackingField: {fileID: 21300000, guid: 3d01345a72041f5428cc8d1a3b673e3b, type: 3}
+    <Resources>k__BackingField:
+    - <Type>k__BackingField: 1
+      <Value>k__BackingField: 15
+    - <Type>k__BackingField: 2
+      <Value>k__BackingField: 20
+    - <Type>k__BackingField: 3
+      <Value>k__BackingField: 50
+  - <Type>k__BackingField: 2
+    <Name>k__BackingField: "\u041A\u0438\u0431\u0435\u0440\u043F\u0430\u043D\u043A"
+    <Map>k__BackingField:
+      <Maps>k__BackingField:
+      - {fileID: 3608846274069096861, guid: 7d72d246b2806a744990c47ea619e081, type: 3}
+      - {fileID: 6240191241283591140, guid: 73a8148c965032c419cfe27076637fe4, type: 3}
+      - {fileID: 1446930153767648577, guid: 651a5930a5829ba41be6fd3a80d9a5af, type: 3}
+      <Icon>k__BackingField: {fileID: 21300000, guid: 6427f77ec3b96d145b02b6ac4d763c5d, type: 3}
+      <Difficulty>k__BackingField: 1
+      <HasBoss>k__BackingField: 0
     <Waves>k__BackingField:
     - <Waves>k__BackingField:
       - <Type>k__BackingField: 1

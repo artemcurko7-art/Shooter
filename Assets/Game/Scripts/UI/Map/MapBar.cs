@@ -1,4 +1,6 @@
 using DG.Tweening;
+using Game.Scripts.GameWorldContext.Type;
+using Game.Scripts.MapContext;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,22 +25,27 @@ namespace Game.Scripts.UI.Map
         [SerializeField] private float _bossMoveDuration = 0.3f;
         [SerializeField] private Ease _bossMoveEase = Ease.OutBack;
 
-        private MapData.Map _map;
+        //private MapData.Map _map;
+        private MapInfo _map;
 
         private Vector2 _bossInitialPosition;
         private Sequence _bossSequence;
+        
+        public GameWorldType GameWorldType { get; private set; } // временно
 
-        public void Init(MapData.Map map)
+        public void Init(GameWorldType gameWorldType, string name, MapInfo map)
         {
             _map = map;
+            GameWorldType = gameWorldType;
 
-            _icon.sprite = map.icon;
-            _name.text = map.GetLocalizedName(YG2.lang);
+            _icon.sprite = map.Icon;
+            //_name.text = map.GetLocalizedName(YG2.lang); // Добавить локализацию
+            _name.text = name;
 
             if (_bossIcon)
             {
                 _bossInitialPosition = _bossIcon.anchoredPosition;
-                _bossIcon.gameObject.SetActive(_map.hasBoss);
+                _bossIcon.gameObject.SetActive(_map.HasBoss);
             }
 
             InitializeDifficulty();
@@ -46,7 +53,7 @@ namespace Game.Scripts.UI.Map
 
         public void SetSelected(bool selected, bool animated = true)
         {
-            if (!_map.hasBoss || !_bossIcon)
+            if (!_map.HasBoss || !_bossIcon)
                 return;
 
             _bossSequence?.Kill();
@@ -77,10 +84,10 @@ namespace Game.Scripts.UI.Map
 
         private void InitializeDifficulty()
         {
-            if (_map.difficulty == 0)
+            if (_map.Difficulty == 0)
                 return;
 
-            var color = _map.difficulty switch
+            var color = _map.Difficulty switch
             {
                 1 => _easyColor,
                 2 => _normalColor,
@@ -88,7 +95,7 @@ namespace Game.Scripts.UI.Map
                 _ => Color.white
             };
 
-            for (var i = 0; i < _map.difficulty; i++)
+            for (var i = 0; i < _map.Difficulty; i++)
             {
                 var star = Instantiate(_starPrefab, _starsParent);
                 star.color = color;

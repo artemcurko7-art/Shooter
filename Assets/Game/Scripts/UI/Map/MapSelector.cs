@@ -1,8 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
+using Game.Scripts.GameWorldContext.Data;
+using Game.Scripts.GameWorldContext.Provider;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 namespace Game.Scripts.UI.Map
 {
@@ -27,6 +30,9 @@ namespace Game.Scripts.UI.Map
         [SerializeField] private float _scaleDuration = 0.3f;
         [SerializeField] private Ease _scaleEase = Ease.OutBack;
 
+        private IGameWorldData _gameWorldData;
+        private GameWorldProvider _gameWorldProvider;
+        
         private readonly List<MapBar> _bars = new();
         private readonly List<Vector3> _initialScales = new();
 
@@ -39,6 +45,13 @@ namespace Game.Scripts.UI.Map
         {
             InitializeBars();
             SubscribeButtons();
+        }
+
+        [Inject]
+        public void Construct(IGameWorldData gameWorldData, GameWorldProvider gameWorldProvider)
+        {
+            _gameWorldData = gameWorldData;
+            _gameWorldProvider = gameWorldProvider;
         }
 
         private void Start()
@@ -60,20 +73,29 @@ namespace Game.Scripts.UI.Map
 
         private void InitializeBars()
         {
-            if (!_prefab || !_content || !_data)
-                return;
+            // if (!_prefab || !_content || !_data)
+            //     return;
 
             _bars.Clear();
             _initialScales.Clear();
 
-            foreach (var map in _data.Maps)
+            foreach (var world in _gameWorldData.Worlds)
             {
                 var bar = Instantiate(_prefab, _content);
-                bar.Init(map);
+                bar.Init(world.Value.Type, world.Value.Name, world.Value.Map);
 
                 _bars.Add(bar);
                 _initialScales.Add(bar.transform.localScale);
             }
+            
+            // foreach (var map in _data.Maps)
+            // {
+            //     var bar = Instantiate(_prefab, _content);
+            //     bar.Init(map);
+            //
+            //     _bars.Add(bar);
+            //     _initialScales.Add(bar.transform.localScale);
+            // }
         }
 
         private void SubscribeButtons()
@@ -125,6 +147,7 @@ namespace Game.Scripts.UI.Map
             AnimateBarSelection(index);
 
             _currentBarIndex = index;
+            _gameWorldProvider.Set(_bars[index].GameWorldType);
 
             AnimateScroll(targetNormalized);
             UpdateButtons();
