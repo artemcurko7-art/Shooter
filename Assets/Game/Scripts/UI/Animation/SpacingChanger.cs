@@ -6,7 +6,7 @@ namespace Game.Scripts.UI.Animation
 {
     public class SpacingChanger : UIAnimation
     {
-        private const float INITIAL_SPACING = 0;
+        private const float INITIAL_SPACING = -100;
         private float _targetSpacing;
 
         [SerializeField] private HorizontalOrVerticalLayoutGroup _layoutGroup;

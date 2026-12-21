@@ -10623,10 +10623,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 965630654}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.010024999, y: 14.5}
-  m_SizeDelta: {x: 1080, y: 2221.4}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 2221.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &199940524
 GameObject:
@@ -45030,8 +45030,8 @@ GameObject:
   - component: {fileID: 965630658}
   - component: {fileID: 965630657}
   - component: {fileID: 965630660}
-  - component: {fileID: 965630661}
   - component: {fileID: 965630662}
+  - component: {fileID: 965630663}
   m_Layer: 5
   m_Name: Genetics
   m_TagString: Untagged
@@ -45124,6 +45124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c47f460fa6c54300b640586aa63a401c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _view: {fileID: 965630656}
   _spawner: {fileID: 965630660}
   _geneticPreview: {fileID: 250008348}
   _scrollController: {fileID: 965630657}
@@ -45168,23 +45169,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07a8c2d6de4b40e5a9c9fc810feeb248, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &965630661
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 965630653}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c0deb65dafd19e48aad238f95792140, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _layoutGroup: {fileID: 1990476059}
-  _animateOnEnable: 1
-  _ease: 18
-  _duration: 0.5
-  _delay: 0.1
 --- !u!114 &965630662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45200,6 +45184,23 @@ MonoBehaviour:
   _uvSpeed: 5000
   _background: {fileID: 199688233}
   _content: {fileID: 1990476057}
+--- !u!114 &965630663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 965630653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c0deb65dafd19e48aad238f95792140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _layoutGroup: {fileID: 1990476059}
+  _animateOnEnable: 1
+  _ease: 27
+  _duration: 0.4
+  _delay: 0.1
 --- !u!1 &966124799
 GameObject:
   m_ObjectHideFlags: 0
@@ -97420,6 +97421,7 @@ GameObject:
   - component: {fileID: 2123844947}
   - component: {fileID: 2123844946}
   - component: {fileID: 2123844945}
+  - component: {fileID: 2123844948}
   m_Layer: 5
   m_Name: Viewport
   m_TagString: Untagged
@@ -97444,9 +97446,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: 2554.3003}
+  m_AnchoredPosition: {x: 0.00012207031, y: 2554.3003}
   m_SizeDelta: {x: 0, y: 2554.3}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 1, y: 1}
 --- !u!114 &2123844945
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -97498,6 +97500,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2123844943}
   m_CullTransparentMesh: 1
+--- !u!114 &2123844948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2123844943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &2124612707
 GameObject:
   m_ObjectHideFlags: 0
