@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Scripts.UI.Items;
@@ -155,6 +156,9 @@ namespace Game.Scripts.UI.Genetic
             int firstStatIndex,
             int lastStatIndex)
         {
+            int poolFirstIndex = _scrollController.PoolFirstStatIndex;
+            int currentCount = YG2.saves.IdSavedStatCount;
+
             for (int statIndex = firstStatIndex; statIndex <= lastStatIndex; statIndex++)
             {
                 if (category.CreatedSlots.Contains(statIndex))
@@ -162,9 +166,29 @@ namespace Game.Scripts.UI.Genetic
 
                 int requiredStatCount = statIndex + 1;
 
-                if (IsRewardIndex(category, requiredStatCount))
+                if (!IsRewardIndex(category, requiredStatCount))
+                {
+                    CreateEmptySlot(category, statIndex);
+                    continue;
+                }
+
+                bool isInsidePool = statIndex >= poolFirstIndex;
+
+                if (isInsidePool)
                 {
                     if (CreateReward(category, requiredStatCount))
+                        continue;
+                }
+                else
+                {
+                    var saved = YG2.saves.SavedAdditions.Find(x =>
+                        x != null &&
+                        x.CategoryId == category.CategoryId &&
+                        x.RequiredStatCount == requiredStatCount &&
+                        !x.IsClaimed &&
+                        x.RequiredStatCount <= currentCount);
+
+                    if (saved != null && CreateReward(category, requiredStatCount))
                         continue;
                 }
 

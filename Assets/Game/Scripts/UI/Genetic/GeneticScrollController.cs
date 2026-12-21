@@ -31,8 +31,10 @@ namespace Game.Scripts.UI.Genetic
 
         private bool _isInitialized;
         private Coroutine _scrollCoroutine;
+        private int _poolFirstStatIndex;
 
         public int CreatedStatCount => LastCreatedStatIndex + 1;
+        public int PoolFirstStatIndex => _poolFirstStatIndex;
 
         public int FirstCreatedStatIndex
         {
@@ -139,6 +141,22 @@ namespace Game.Scripts.UI.Genetic
             RefreshUI();
         }
 
+        private int GetFirstUnclaimedRewardIndex(int currentUnlocked)
+        {
+            if (YG2.saves?.SavedAdditions == null)
+                return -1;
+
+            return YG2.saves.SavedAdditions
+                .Where(saved =>
+                    saved != null &&
+                    !saved.IsClaimed &&
+                    saved.RequiredStatCount > 0 &&
+                    saved.RequiredStatCount <= currentUnlocked)
+                .Select(saved => saved.RequiredStatCount - 1)
+                .DefaultIfEmpty(-1)
+                .Min();
+        }
+
         private void NotifyCreatedStatCountChanged()
         {
             OnCreatedStatCountChanged?.Invoke(CreatedStatCount);
@@ -189,7 +207,13 @@ namespace Game.Scripts.UI.Genetic
                     _poolSize,
                     currentUnlocked + _additionallyStatVisibleCount + 1));
 
-            var startIndex = Mathf.Max(0, totalToCreate - _poolSize);
+            _poolFirstStatIndex = Mathf.Max(0, totalToCreate - _poolSize);
+
+            var firstUnclaimedIndex = GetFirstUnclaimedRewardIndex(currentUnlocked);
+
+            var startIndex = firstUnclaimedIndex >= 0
+                ? Mathf.Min(_poolFirstStatIndex, firstUnclaimedIndex)
+                : _poolFirstStatIndex;
 
             for (var i = startIndex; i < totalToCreate; i++)
             {
