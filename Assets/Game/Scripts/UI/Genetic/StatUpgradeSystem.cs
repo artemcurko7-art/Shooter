@@ -19,9 +19,6 @@ namespace Game.Scripts.UI.Genetic
                 ? _statsDatabase.GetStatAt(0).increaseValue
                 : 0f;
 
-        /// <summary>
-        /// Возвращает количество прокачек конкретной характеристики.
-        /// </summary>
         public int GetUpgradeCount(StatType type)
         {
             if (!_statsDatabase || _statsDatabase.Count == 0)
@@ -31,10 +28,8 @@ namespace Game.Scripts.UI.Genetic
 
             int databaseCount = _statsDatabase.Count;
 
-            // Количество полных циклов по базе характеристик.
             int fullCycles = totalUpgrades / databaseCount;
 
-            // Количество элементов в незавершённом цикле.
             int remainder = totalUpgrades % databaseCount;
 
             int upgradeCount = 0;
@@ -48,7 +43,6 @@ namespace Game.Scripts.UI.Genetic
 
                 upgradeCount += fullCycles;
 
-                // Учитываем оставшуюся часть цикла.
                 if (i < remainder)
                     upgradeCount++;
             }
@@ -85,7 +79,6 @@ namespace Game.Scripts.UI.Genetic
             if (!GeneticSystem.IsAvailableStat(index))
                 return false;
 
-            // Проверяем, соответствует ли тип характеристики текущей ячейке.
             var indexedStat = _statsDatabase.GetStatAt(index);
 
             if (indexedStat == null || indexedStat.type != type)
@@ -97,7 +90,6 @@ namespace Game.Scripts.UI.Genetic
                 return false;
             }
 
-            // Проверяем индивидуальный лимит прокачек.
             int currentUpgradeCount = GetUpgradeCount(type);
 
             if (currentUpgradeCount >= MaxUpgradeCount)
