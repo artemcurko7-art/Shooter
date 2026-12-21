@@ -4,5 +4,6 @@
     {
         None,
         Forest,
+        Cyberpunk,
     }
 }

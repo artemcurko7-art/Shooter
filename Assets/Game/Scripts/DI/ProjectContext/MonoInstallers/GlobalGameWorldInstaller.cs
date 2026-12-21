@@ -11,8 +11,7 @@ namespace Game.Scripts.DI.ProjectContext.MonoInstallers
         {
             Container
                 .BindInterfacesAndSelfTo<GameWorldData>()
-                .AsSingle()
-                .NonLazy();
+                .AsSingle();
             
             Container
                 .BindInterfacesAndSelfTo<GameWorldProvider>()

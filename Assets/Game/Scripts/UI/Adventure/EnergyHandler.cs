@@ -75,7 +75,7 @@ namespace Game.Scripts.UI.Adventure
             if (_visualizer && _popPosition)
                 _visualizer.DisplayPopEffect(_popPosition.position);
 
-            // _sceneSwitcher.LoadSavedScene();
+            _sceneSwitcher.LoadSavedScene();
         }
 
         private void DecreaseEnergy()

@@ -17,7 +17,7 @@ namespace Game.Scripts.GameWorldContext
         [field: SerializeField] public string Name { get; private set; }
         
         [field: Header("Map")]
-        [field: SerializeField] public Map[] Maps { get; private set; }
+        [field: SerializeField] public MapInfo Map { get; private set; }
         
         [field: Header("Wave")]
         [field: SerializeField] public WaveEntry[] Waves { get; private set; }

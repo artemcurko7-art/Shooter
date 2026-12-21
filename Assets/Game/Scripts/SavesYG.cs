@@ -40,7 +40,7 @@ namespace YG
         public int DailyGiftWeek;
         public long GiftEndTime;
 
-        public int Energy = 0;
+        public int Energy = 130; // было значение 0
         public string NextEnergyRestoreTime = string.Empty;
 
         public List<string> OpenedAvatarIds = new() { "1", "2" };
