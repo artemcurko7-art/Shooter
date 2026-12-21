@@ -45,6 +45,7 @@ namespace Game.Scripts.UI.Genetic
         [SerializeField] private GeneticElementSpawner _spawner;
         [SerializeField] private GeneticPreview _geneticPreview;
         [SerializeField] private GeneticScrollController _scrollController;
+        [SerializeField] private AdditionIndicator _additionIndicator;
 
         [Header("Категории")]
         [SerializeField] private List<AdditionCategory> _categories = new();
@@ -60,7 +61,10 @@ namespace Game.Scripts.UI.Genetic
                 _scrollController.OnCreatedStatCountChanged += SyncAdditions;
 
             if (_isInitialized)
+            {
                 RefreshAdditions();
+                RefreshIndicator();
+            }
         }
 
         private void OnDisable()
@@ -74,6 +78,7 @@ namespace Game.Scripts.UI.Genetic
             if (_isInitialized)
             {
                 RefreshAdditions();
+                RefreshIndicator();
                 return;
             }
 
@@ -148,16 +153,18 @@ namespace Game.Scripts.UI.Genetic
                 RebuildLayout(category);
             }
 
+            RefreshIndicator();
+
             YG2.SaveProgress();
         }
 
+        
         private void CreateMissingSlots(
             AdditionCategory category,
             int firstStatIndex,
             int lastStatIndex)
         {
             int poolFirstIndex = _scrollController.PoolFirstStatIndex;
-            int currentCount = YG2.saves.IdSavedStatCount;
 
             for (int statIndex = firstStatIndex; statIndex <= lastStatIndex; statIndex++)
             {
@@ -174,27 +181,26 @@ namespace Game.Scripts.UI.Genetic
 
                 bool isInsidePool = statIndex >= poolFirstIndex;
 
-                if (isInsidePool)
+                var saved = YG2.saves.SavedAdditions.Find(x =>
+                    x != null &&
+                    x.CategoryId == category.CategoryId &&
+                    x.RequiredStatCount == requiredStatCount);
+
+                if (saved != null)
                 {
                     if (CreateReward(category, requiredStatCount))
                         continue;
                 }
-                else
+                else if (isInsidePool)
                 {
-                    var saved = YG2.saves.SavedAdditions.Find(x =>
-                        x != null &&
-                        x.CategoryId == category.CategoryId &&
-                        x.RequiredStatCount == requiredStatCount &&
-                        !x.IsClaimed &&
-                        x.RequiredStatCount <= currentCount);
-
-                    if (saved != null && CreateReward(category, requiredStatCount))
+                    if (CreateReward(category, requiredStatCount))
                         continue;
                 }
 
                 CreateEmptySlot(category, statIndex);
             }
         }
+
 
         private bool IsRewardIndex(AdditionCategory category, int requiredStatCount)
         {
@@ -396,6 +402,31 @@ namespace Game.Scripts.UI.Genetic
 
             foreach (var category in _categories.Where(category => category != null))
                 RefreshCategory(category);
+
+            RefreshIndicator();
+        }
+
+        public IEnumerable<AdditionBar> GetAllBars()
+        {
+            foreach (var category in _categories)
+            {
+                if (category == null)
+                    continue;
+
+                foreach (var bar in category.Bars)
+                {
+                    if (bar)
+                        yield return bar;
+                }
+            }
+        }
+
+        private void RefreshIndicator()
+        {
+            if (!_additionIndicator)
+                return;
+
+            _additionIndicator.Refresh(GetAllBars());
         }
 
         public void OnStatUpgraded()
@@ -452,6 +483,7 @@ namespace Game.Scripts.UI.Genetic
 
                 RefreshCategory(category);
                 RebuildLayout(category);
+                RefreshIndicator();
 
                 YG2.SaveProgress();
 
