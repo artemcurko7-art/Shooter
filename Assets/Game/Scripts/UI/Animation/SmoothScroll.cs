@@ -1,3 +1,4 @@
+
 using System;
 using DG.Tweening;
 using UnityEngine;
@@ -71,7 +72,8 @@ namespace Game.Scripts.UI.Animation
                 return;
             }
 
-            _scrollTween = content.DOAnchorPos(targetPosition, _duration)
+            _scrollTween = content
+                .DOAnchorPos(targetPosition, _duration)
                 .SetEase(_ease)
                 .SetUpdate(true)
                 .OnComplete(() =>

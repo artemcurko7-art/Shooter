@@ -1,4 +1,5 @@
-﻿using Game.Scripts.MV.StatContext;
+﻿
+using Game.Scripts.MV.StatContext;
 using Game.Scripts.MV.StatContext.Type;
 using UnityEngine;
 using YG;
@@ -14,7 +15,9 @@ namespace Game.Scripts.UI.Genetic
         [SerializeField] private GeneticScrollController _scrollController;
         [SerializeField] private GeneticPreview _geneticPreview;
 
-        public float IncreaseNumber => _statUpgradeSystem ? _statUpgradeSystem.IncreaseNumber : 0f;
+        public float IncreaseNumber => _statUpgradeSystem
+            ? _statUpgradeSystem.IncreaseNumber
+            : 0f;
 
         public StatsDatabase Database => _statsDatabase;
 
@@ -41,14 +44,21 @@ namespace Game.Scripts.UI.Genetic
             if (_isInitialized)
                 return;
 
-            if (!_statsDatabase || !_statUpgradeSystem || !_additionSystem || !_scrollController)
+            if (!_statsDatabase ||
+                !_statUpgradeSystem ||
+                !_additionSystem ||
+                !_scrollController)
             {
-                Debug.LogError("[GeneticSystem] Не назначены необходимые зависимости!", this);
+                Debug.LogError(
+                    "[GeneticSystem] Не назначены необходимые зависимости!",
+                    this);
+
                 return;
             }
 
-            _additionSystem.Initialize();
             _scrollController.Initialize();
+            _additionSystem.Initialize();
+
             _isInitialized = true;
         }
 
@@ -69,17 +79,22 @@ namespace Game.Scripts.UI.Genetic
 
         private int GetStatUpgradeCount(StatType type)
         {
-            return !_statUpgradeSystem ? 0 : _statUpgradeSystem.GetUpgradeCount(type);
+            return !_statUpgradeSystem
+                ? 0
+                : _statUpgradeSystem.GetUpgradeCount(type);
         }
 
         private bool IsStatUpgradeLimitReached(StatType type)
         {
-            return !_statUpgradeSystem || _statUpgradeSystem.IsUpgradeLimitReached(type);
+            return !_statUpgradeSystem ||
+                   _statUpgradeSystem.IsUpgradeLimitReached(type);
         }
 
         public float GetStatValue(StatType type)
         {
-            return !_statUpgradeSystem ? 0f : _statUpgradeSystem.GetStatValue(type);
+            return !_statUpgradeSystem
+                ? 0f
+                : _statUpgradeSystem.GetStatValue(type);
         }
 
         public void IncreaseStat(StatType type, int index)
@@ -89,7 +104,10 @@ namespace Game.Scripts.UI.Genetic
 
             if (!IsAvailableStat(index))
             {
-                Debug.LogWarning($"[GeneticSystem] Характеристика с индексом {index} недоступна.", this);
+                Debug.LogWarning(
+                    $"[GeneticSystem] Характеристика с индексом {index} недоступна.",
+                    this);
+
                 return;
             }
 
@@ -123,9 +141,14 @@ namespace Game.Scripts.UI.Genetic
 
         public void OpenPreview(StatType type, int index, Vector3 statPosition)
         {
-            if (!_geneticPreview || !_statsDatabase || _statsDatabase.GetStat(type) == null)
+            if (!_geneticPreview ||
+                !_statsDatabase ||
+                _statsDatabase.GetStat(type) == null)
             {
-                Debug.LogWarning("[GeneticSystem] Не удалось открыть превью характеристики.", this);
+                Debug.LogWarning(
+                    "[GeneticSystem] Не удалось открыть превью характеристики.",
+                    this);
+
                 return;
             }
 

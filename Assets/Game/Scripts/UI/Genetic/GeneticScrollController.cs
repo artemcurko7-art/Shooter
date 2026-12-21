@@ -13,6 +13,8 @@ namespace Game.Scripts.UI.Genetic
 {
     public class GeneticScrollController : MonoBehaviour
     {
+        private const int MaxStatCount = 900;
+
         private readonly List<StatBar> _statBars = new();
 
         [Header("Настройки характеристик")]
@@ -30,14 +32,29 @@ namespace Game.Scripts.UI.Genetic
         private bool _isInitialized;
         private Coroutine _scrollCoroutine;
 
-        public int CreatedStatCount
+        public int CreatedStatCount => LastCreatedStatIndex + 1;
+
+        public int FirstCreatedStatIndex
         {
             get
             {
-                var maxIndex = _statBars
+                return _statBars
                     .Where(bar => bar)
-                    .Aggregate(-1, (current, bar) => Mathf.Max(current, bar.Index));
-                return maxIndex + 1;
+                    .Select(bar => bar.Index)
+                    .DefaultIfEmpty(0)
+                    .Min();
+            }
+        }
+
+        public int LastCreatedStatIndex
+        {
+            get
+            {
+                return _statBars
+                    .Where(bar => bar)
+                    .Select(bar => bar.Index)
+                    .DefaultIfEmpty(-1)
+                    .Max();
             }
         }
 
@@ -83,19 +100,23 @@ namespace Game.Scripts.UI.Genetic
             if (!_statsDatabase || _statsDatabase.Count == 0)
                 return;
 
-            var currentUnlocked = YG2.saves.IdSavedStatCount;
+            var currentUnlocked = Mathf.Clamp(
+                YG2.saves.IdSavedStatCount,
+                0,
+                MaxStatCount);
 
-            var maxIndexInPool = _statBars.Count > 0
-                ? _statBars[^1].Index
-                : -1;
+            var requiredLastIndex = Mathf.Min(
+                currentUnlocked + _additionallyStatVisibleCount,
+                MaxStatCount - 1);
 
+            var maxIndexInPool = LastCreatedStatIndex;
             var layoutChanged = false;
 
-            while (currentUnlocked + _additionallyStatVisibleCount > maxIndexInPool)
+            while (maxIndexInPool < requiredLastIndex)
             {
                 var newIndex = maxIndexInPool + 1;
-
-                var stat = _statsDatabase.GetStatAt(newIndex);
+                var statIndex = newIndex % _statsDatabase.Count;
+                var stat = _statsDatabase.GetStatAt(statIndex);
 
                 if (stat == null)
                     break;
@@ -133,9 +154,14 @@ namespace Game.Scripts.UI.Genetic
                 _scrollRect.content &&
                 _scrollRect.viewport &&
                 _geneticSystem)
+            {
                 return true;
+            }
 
-            Debug.LogError("[GeneticScrollController] Не назначены необходимые зависимости!", this);
+            Debug.LogError(
+                "[GeneticScrollController] Не назначены необходимые зависимости!",
+                this);
+
             return false;
         }
 
@@ -143,19 +169,32 @@ namespace Game.Scripts.UI.Genetic
         {
             if (_statsDatabase.Count == 0)
             {
-                Debug.LogError("[GeneticScrollController] База характеристик пуста!", this);
+                Debug.LogError(
+                    "[GeneticScrollController] База характеристик пуста!",
+                    this);
+
                 return;
             }
 
             _statBars.Clear();
 
-            var currentUnlocked = YG2.saves.IdSavedStatCount;
-            var startIndex = Mathf.Max(0, currentUnlocked - _poolSize + _additionallyStatVisibleCount);
-            var totalToCreate = Mathf.Max(_poolSize, currentUnlocked + _additionallyStatVisibleCount);
+            var currentUnlocked = Mathf.Clamp(
+                YG2.saves.IdSavedStatCount,
+                0,
+                MaxStatCount);
+
+            var totalToCreate = Mathf.Min(
+                MaxStatCount,
+                Mathf.Max(
+                    _poolSize,
+                    currentUnlocked + _additionallyStatVisibleCount + 1));
+
+            var startIndex = Mathf.Max(0, totalToCreate - _poolSize);
 
             for (var i = startIndex; i < totalToCreate; i++)
             {
-                var stat = _statsDatabase.GetStatAt(i);
+                var statIndex = i % _statsDatabase.Count;
+                var stat = _statsDatabase.GetStatAt(statIndex);
 
                 if (stat == null)
                     continue;
@@ -177,6 +216,8 @@ namespace Game.Scripts.UI.Genetic
 
             EnsureVisibleRange();
             EnsureLayout();
+
+            yield return null;
 
             ScrollToNextAvailable(animated);
 
@@ -200,9 +241,14 @@ namespace Game.Scripts.UI.Genetic
                 !_scrollRect ||
                 !_scrollRect.content ||
                 !_scrollRect.viewport)
+            {
                 return;
+            }
 
             var nextStatIndex = YG2.saves.IdSavedStatCount;
+
+            if (nextStatIndex >= MaxStatCount)
+                return;
 
             var targetBar = _statBars.Find(
                 bar => bar && bar.Index == nextStatIndex);
@@ -222,17 +268,7 @@ namespace Game.Scripts.UI.Genetic
             statTransform.GetWorldCorners(corners);
 
             var elementCenter = (corners[0] + corners[2]) * 0.5f;
-
-            var screenPoint = RectTransformUtility.WorldToScreenPoint(
-                null,
-                elementCenter);
-
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                    viewportRect,
-                    screenPoint,
-                    null,
-                    out var viewportPoint))
-                return;
+            var viewportPoint = viewportRect.InverseTransformPoint(elementCenter);
 
             var deltaY = viewportPoint.y - viewportRect.rect.center.y;
 
@@ -240,25 +276,23 @@ namespace Game.Scripts.UI.Genetic
                 return;
 
             var targetY = contentRect.anchoredPosition.y - deltaY;
-
             targetY = GetClampedScrollY(contentRect, targetY);
 
-            if (animated)
+            if (animated && _smoothScroll)
             {
-                if (_smoothScroll)
-                    _smoothScroll.ScrollToY(targetY);
-                else
-                    contentRect.anchoredPosition =
-                        new Vector2(contentRect.anchoredPosition.x, targetY);
-
+                _smoothScroll.ScrollToY(targetY);
                 return;
             }
 
             if (_smoothScroll)
+            {
                 _smoothScroll.SetPositionY(targetY);
-            else
-                contentRect.anchoredPosition =
-                    new Vector2(contentRect.anchoredPosition.x, targetY);
+                return;
+            }
+
+            contentRect.anchoredPosition = new Vector2(
+                contentRect.anchoredPosition.x,
+                targetY);
         }
 
         private float GetClampedScrollY(
@@ -271,11 +305,9 @@ namespace Game.Scripts.UI.Genetic
             if (contentHeight <= viewportHeight)
                 return content.anchoredPosition.y;
 
-            const float maxY = 0f;
-
             var minY = -(contentHeight - viewportHeight);
 
-            return Mathf.Clamp(targetY, minY, maxY);
+            return Mathf.Clamp(targetY, minY, 0f);
         }
 
         private void OnDisable()
