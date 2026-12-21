@@ -1,7 +1,10 @@
-﻿using Game.Scripts.Factory;
+﻿using System.Collections.Generic;
+using Game.Scripts.Factory;
+using Game.Scripts.GameWorldContext;
 using Game.Scripts.MV.Counter.Money;
 using Game.Scripts.MV.GameProgressContext;
 using Game.Scripts.PlayerContext.Death;
+using Game.Scripts.ResourceContext;
 using Game.Scripts.ResourceContext.Earned;
 using Game.Scripts.ResourceContext.Type;
 using Game.Scripts.Service.ResourceContext;
@@ -15,6 +18,7 @@ namespace Game.Scripts.GameCoreContext.Ended.Aggregator
         private readonly IResourceData _data;
         private readonly ResourceViewFactory _factory;
         private readonly IResourceEarned _earned;
+        private readonly ResourceInfo[] _resources;
         private readonly Transform _container;
         
         public ResourceViewRewardDisplayGameEndedAggregator(
@@ -22,6 +26,7 @@ namespace Game.Scripts.GameCoreContext.Ended.Aggregator
             IResourceData data,
             ResourceViewFactory factory,
             IResourceEarned earned,
+            GameWorld gameWorld,
             Transform container,
             ILevelCompletion levelCompletion,
             IDeath death)
@@ -31,17 +36,18 @@ namespace Game.Scripts.GameCoreContext.Ended.Aggregator
             _data = data;
             _factory = factory;
             _earned = earned;
+            _resources = gameWorld.Context.Resources;
             _container = container;
         }
 
         protected override void OnCompleted()
         {
-            foreach (var view in _viewData.Views)
+            foreach (var resource in _resources)
             {
-                int bonus = 15 + _earned.Resources[view.Key];
+                int bonus = resource.Value + _earned.Resources[resource.Type];
                 
-                _factory.Create(view.Value, _container, bonus);
-                _data.Resources[view.Key].Add(bonus);
+                _factory.Create(_viewData.Views[resource.Type], _container, bonus);
+                _data.Resources[resource.Type].Add(bonus);
             }
         }
 

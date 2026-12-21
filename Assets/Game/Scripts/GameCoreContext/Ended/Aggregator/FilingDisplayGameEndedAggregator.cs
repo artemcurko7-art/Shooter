@@ -26,12 +26,12 @@ namespace Game.Scripts.GameCoreContext.Ended.Aggregator
 
         protected override void OnCompleted()
         {
-            _display.Initialize(_context.VictoryEnglish, _gameWorld.Config.DisplayBackgroundContext.Victory, "Forest", 12, null); // поставить нормальные параметры
+            _display.Initialize(_context.VictoryEnglish, _gameWorld.Context.DisplayBackgroundContext.Victory, "Forest", 12, null); // поставить нормальные параметры
         }
 
         protected override void OnDead()
         {
-            _display.Initialize(_context.DefeatEnglish, _gameWorld.Config.DisplayBackgroundContext.Defeat, "Forest", 12, null); // поставить нормальные параметры
+            _display.Initialize(_context.DefeatEnglish, _gameWorld.Context.DisplayBackgroundContext.Defeat, "Forest", 12, null); // поставить нормальные параметры
         }
     }
 }

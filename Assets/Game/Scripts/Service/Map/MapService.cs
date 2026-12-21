@@ -23,7 +23,7 @@ namespace Game.Scripts.Service.Map
             _pool = pool;
             _transformable = transformable;
 
-            foreach (var map in gameWorld.Config.Maps)
+            foreach (var map in gameWorld.Context.Maps)
                 _pool.SetPrefab(map);
             
             SpawnStarted();

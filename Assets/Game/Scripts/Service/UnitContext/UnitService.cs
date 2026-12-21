@@ -25,7 +25,7 @@ namespace Game.Scripts.Service.UnitContext
         
         public UnitService(GameWorld gameWorld, IUnitPoolRepository poolRepository, ITransformable transformable)
         {
-            _waveEntries = gameWorld.Config.Waves;
+            _waveEntries = gameWorld.Context.Waves;
             _poolRepository = poolRepository;
             _transformable = transformable;
 

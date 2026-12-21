@@ -54,7 +54,7 @@ namespace Game.Scripts.MV.GlobalLevelContext.Experience.View
                     _text.text = $"{x} / {maxValue}";
                 },
                 targetAfterLevelUp,
-                TransitionDuration
+                TransitionDuration // проверить
             ).SetEase(Ease.InOutQuad));
 
             _sequence.OnComplete(OnComplete);
@@ -74,7 +74,7 @@ namespace Game.Scripts.MV.GlobalLevelContext.Experience.View
                     _text.text = $"{x} / {maxValue}";
                 },
                 value,
-                TransitionDuration
+                FillDuration
             ).SetEase(Ease.OutQuad));
 
             _sequence.OnComplete(OnComplete);

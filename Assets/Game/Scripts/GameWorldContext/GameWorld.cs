@@ -4,11 +4,11 @@ namespace Game.Scripts.GameWorldContext
 {
     public class GameWorld
     {
-        public GameWorld(GameWorldConfig config)
+        public GameWorld(WorldContext context)
         {
-            Config = config;
+            Context = context;
         }
         
-        public GameWorldConfig Config { get; }
+        public WorldContext Context { get; }
     }
 }

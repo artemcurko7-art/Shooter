@@ -16,6 +16,7 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
     {
         [SerializeField] private GlobalLevelExperienceBar _globalLevelExperienceBar;
         [SerializeField] private DisplayLevelUpped _displayLevelUpped;
+        [SerializeField] private Transform _levelUppedContainer;
         
         public override void InstallBindings()
         {
@@ -67,6 +68,12 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
                 .To<DisplayOpenedLevelUpAnimationSource>()
                 .AsCached()
                 .WithArguments(_displayLevelUpped);
+            
+            Container
+                .Bind<ISubscriber>()
+                .To<ResourceViewRewardDisplayLevelUpped>()
+                .AsCached()
+                .WithArguments(_levelUppedContainer);
         }
     }
 }

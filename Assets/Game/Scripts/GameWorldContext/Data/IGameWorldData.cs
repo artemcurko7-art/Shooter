@@ -6,6 +6,6 @@ namespace Game.Scripts.GameWorldContext.Data
 {
     public interface IGameWorldData
     {
-        public IReadOnlyDictionary<GameWorldType, GameWorldConfig> Worlds { get; }
+        public IReadOnlyDictionary<GameWorldType, WorldContext> Worlds { get; }
     }
 }

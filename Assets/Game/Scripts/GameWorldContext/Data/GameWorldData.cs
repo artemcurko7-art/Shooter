@@ -8,29 +8,37 @@ namespace Game.Scripts.GameWorldContext.Data
 {
     public class GameWorldData : IGameWorldData
     {
+        private const int MaxContexts = 1;
+        private const int FirstElement = 0;
+        
         private readonly GameWorldConfig[] _configs;
-        private readonly Dictionary<GameWorldType, GameWorldConfig> _worlds = new();
+        private readonly Dictionary<GameWorldType, WorldContext> _worlds = new();
         
         public GameWorldData()
         {
             _configs = Resources.LoadAll<GameWorldConfig>("Configs/GameWorld");
+
+            if (_configs.Length > MaxContexts)
+                throw new ArgumentOutOfRangeException($"MaxContexts must be less than {MaxContexts}");
             
             Fill();
         }
 
-        public IReadOnlyDictionary<GameWorldType, GameWorldConfig> Worlds => _worlds;
+        public IReadOnlyDictionary<GameWorldType, WorldContext> Worlds => _worlds;
         
         private void Fill()
         {
-            foreach (var config in _configs)
+            var contexts = _configs[FirstElement].Contexts;
+
+            foreach (var context in contexts)
             {
-                if (config.Type == GameWorldType.None)
-                    throw new InvalidOperationException($"Not type: {config.Type}");
+                if (context.Type == GameWorldType.None)
+                    throw new InvalidOperationException($"Not type: {context.Type}");
 
-                if (_worlds.ContainsKey(config.Type))
-                    throw new InvalidOperationException($"Duplicate type: {config.Type}");
+                if (_worlds.ContainsKey(context.Type))
+                    throw new InvalidOperationException($"Duplicate type: {context.Type}");
 
-                _worlds.Add(config.Type, config);
+                _worlds.Add(context.Type, context);
             }
         }
     }

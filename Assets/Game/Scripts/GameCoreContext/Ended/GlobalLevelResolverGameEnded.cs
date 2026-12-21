@@ -25,7 +25,7 @@ namespace Game.Scripts.GameCoreContext.Ended
         protected override void OnEnded()
         {
             //_experience.Add(_counter.Value);
-            _experience.Add(250);
+            //_experience.Add(350);
         }
     }
 }

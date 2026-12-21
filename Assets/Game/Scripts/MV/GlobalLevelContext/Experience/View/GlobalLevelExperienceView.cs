@@ -9,20 +9,20 @@ namespace Game.Scripts.MV.GlobalLevelContext.Experience.View
         protected const float TransitionDuration = 0.0001f;
         
         [field: SerializeField] protected float FillDuration { get; private set; }
-        
-        protected IGlobalLevelExperience Model;
+
+        private IGlobalLevelExperience _model;
         
         [Inject]
         public void Construct(IGlobalLevelExperience model)
         {
-            Model = model;
+            _model = model;
             
-            Model.ValueChanged += OnValueChanged;
+            _model.ValueChanged += OnValueChanged;
         }
 
         private void OnDestroy()
         {
-            Model.ValueChanged -= OnValueChanged;
+            _model.ValueChanged -= OnValueChanged;
         }
 
         protected abstract void OnValueChanged(int value, int maxValue);

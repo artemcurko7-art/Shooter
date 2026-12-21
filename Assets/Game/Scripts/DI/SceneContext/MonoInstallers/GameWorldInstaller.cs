@@ -23,12 +23,8 @@ namespace Game.Scripts.DI.SceneContext.MonoInstallers
         {
             Container
                 .Bind<GameWorld>()
-                .AsSingle();
-            
-            Container
-                .Bind<GameWorldConfig>()
-                .FromInstance(_data.Worlds[_provider.Type])
-                .AsSingle();
+                .AsSingle()
+                .WithArguments(_data.Worlds[_provider.Type]);
         }
     }
 }
