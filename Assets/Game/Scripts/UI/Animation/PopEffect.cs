@@ -94,12 +94,13 @@ namespace Game.Scripts.UI.Animation
 
             _target
                 .DOMove(endPosition, _offsetDuration)
-                .SetEase(_offsetEase)
-                .OnComplete(() => FadeOut(onComplete));
+                .SetEase(_offsetEase);
+                
 
             _target
                 .DOScale(_endScale, _scaleDuration)
-                .SetEase(_scaleEase);
+                .SetEase(_scaleEase)
+                .OnComplete(() => FadeOut(onComplete));
         }
 
         public void Stop()

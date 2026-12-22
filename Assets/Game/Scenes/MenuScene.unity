@@ -3194,16 +3194,16 @@ RectTransform:
   m_GameObject: {fileID: 63786876}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 3.63, y: 3.58, z: 3.6}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 272134658}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -10}
   m_SizeDelta: {x: 0, y: -116}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &63786878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3225,7 +3225,7 @@ MonoBehaviour:
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 250, y: 33.333}
-  m_Spacing: {x: 0, y: 85.5}
+  m_Spacing: {x: 0, y: 0}
   m_Constraint: 1
   m_ConstraintCount: 1
 --- !u!1 &63833889
@@ -4453,6 +4453,7 @@ GameObject:
   - component: {fileID: 79560375}
   - component: {fileID: 79560376}
   - component: {fileID: 79560377}
+  - component: {fileID: 79560378}
   m_Layer: 5
   m_Name: Container
   m_TagString: Untagged
@@ -4517,6 +4518,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 0
   m_VerticalFit: 1
+--- !u!114 &79560378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79560374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd7a1cc6bfb9cc148b4120108c128a38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _getOnlyChildren: 1
+  _animateOnEnable: 1
+  _ease: 27
+  _duration: 0.5
+  _delay: 0.03
 --- !u!1 &79898038
 GameObject:
   m_ObjectHideFlags: 0
@@ -5638,7 +5656,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &104345456
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14167,7 +14185,7 @@ MonoBehaviour:
   entriesText: {fileID: 0}
   advanced: 1
   rootSpawnPlayersData: {fileID: 63786877}
-  playerDataPrefab: {fileID: 7442660659306160117, guid: c66c7bac89f010b47979344bbb77584b, type: 3}
+  playerDataPrefab: {fileID: 6948098662414817671, guid: bf4ba687b6eea2744ac3a72a79ce7393, type: 3}
   playerPhoto: 1
   isHiddenPlayerPhoto: {fileID: 0}
   timeTypeConvert: 1
@@ -28801,7 +28819,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 97f17ad2c1ea7b44aa7934c848f5ef4e, type: 3}
   - {fileID: 21300000, guid: 6618b636537977546812e573e16322ec, type: 3}
   - {fileID: 21300000, guid: 5d177b05f4c066041a82e5d75c9bc72b, type: 3}
-  _popEffect: {fileID: 0}
+  _popEffect: {fileID: 1363352555}
   _contentDisplayer: {fileID: 1334390061}
 --- !u!114 &571640086
 MonoBehaviour:
@@ -45038,7 +45056,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &965630654
 RectTransform:
   m_ObjectHideFlags: 0
@@ -56323,7 +56341,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28.85
+  m_fontSize: 29.1
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -58497,6 +58515,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1244964307}
   - component: {fileID: 1244964308}
+  - component: {fileID: 1244964309}
   m_Layer: 5
   m_Name: ButtonsBackgrounds
   m_TagString: Untagged
@@ -58549,6 +58568,23 @@ MonoBehaviour:
   m_Spacing: {x: 700, y: 0}
   m_Constraint: 1
   m_ConstraintCount: 2
+--- !u!114 &1244964309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244964306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd7a1cc6bfb9cc148b4120108c128a38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _getOnlyChildren: 1
+  _animateOnEnable: 1
+  _ease: 27
+  _duration: 0.5
+  _delay: 0
 --- !u!1 &1245352169
 GameObject:
   m_ObjectHideFlags: 0
@@ -59803,6 +59839,7 @@ GameObject:
   - component: {fileID: 1279925661}
   - component: {fileID: 1279925663}
   - component: {fileID: 1279925662}
+  - component: {fileID: 1279925664}
   m_Layer: 5
   m_Name: Container
   m_TagString: Untagged
@@ -59868,6 +59905,23 @@ MonoBehaviour:
   m_Spacing: {x: 20, y: 20}
   m_Constraint: 0
   m_ConstraintCount: 2
+--- !u!114 &1279925664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279925660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd7a1cc6bfb9cc148b4120108c128a38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _getOnlyChildren: 1
+  _animateOnEnable: 1
+  _ease: 27
+  _duration: 0.5
+  _delay: 0.03
 --- !u!1 &1281099644
 GameObject:
   m_ObjectHideFlags: 0
@@ -64101,12 +64155,12 @@ MonoBehaviour:
   _image: {fileID: 431940726}
   _upArrow: {fileID: 0}
   _endPosition: {x: 0, y: 0, z: 0}
-  _upOffset: 750
-  _scaleDuration: 0.5
-  _offsetDuration: 1
-  _fadeDuration: 2
+  _upOffset: 1
+  _scaleDuration: 0.3
+  _offsetDuration: 0.5
+  _fadeDuration: 0.5
   _scaleEase: 27
-  _offsetEase: 7
+  _offsetEase: 1
   _fadeEase: 17
 --- !u!1 &1366323485
 GameObject:
@@ -67620,6 +67674,7 @@ GameObject:
   - component: {fileID: 1436537009}
   - component: {fileID: 1436537008}
   - component: {fileID: 1436537007}
+  - component: {fileID: 1436537010}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -67699,6 +67754,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1436537005}
   m_CullTransparentMesh: 1
+--- !u!114 &1436537010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436537005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a43b320985a44aa46bb6d9e30af0deac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _type: 1
+  _scale: 1.1
+  _duration: 1
+  _angle: 10
+  _floatOffset: 10
 --- !u!1 &1438021644
 GameObject:
   m_ObjectHideFlags: 0
@@ -83259,6 +83331,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11eb04d806703dc48a8ed48c1e2f7049, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _scrollOffset: 250
   _scrollRect: {fileID: 1315058390}
   _indicator: {fileID: 1785225458}
   _button: {fileID: 1785225461}
@@ -92236,7 +92309,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -642.1156, y: -2004.3}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1990476058
 MonoBehaviour:

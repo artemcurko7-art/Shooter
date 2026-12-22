@@ -9,6 +9,7 @@ namespace Game.Scripts.UI.Genetic
     public class AdditionIndicator : MonoBehaviour
     {
         [Header("Компоненты")]
+        [SerializeField] private float _scrollOffset;
         [SerializeField] private ScrollRect _scrollRect;
         [SerializeField] private GameObject _indicator;
         [SerializeField] private Button _button;
@@ -125,8 +126,8 @@ namespace Game.Scripts.UI.Genetic
                 yield break;
             }
 
-            float delta = bounds.center.y - Viewport.rect.center.y;
-
+            float delta = bounds.center.y - Viewport.rect.center.y + _scrollOffset;
+            
             float targetPosition = Mathf.Clamp01(
                 _scrollRect.verticalNormalizedPosition + delta / hiddenLength);
 
@@ -135,7 +136,7 @@ namespace Game.Scripts.UI.Genetic
 
             while (elapsed < _scrollDuration)
             {
-                if (bar == null)
+                if (!bar)
                     break;
 
                 elapsed += Time.unscaledDeltaTime;
