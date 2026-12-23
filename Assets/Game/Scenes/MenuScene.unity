@@ -975,8 +975,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -330.29004, y: 3.2000732}
-  m_SizeDelta: {x: -725.4, y: -7}
+  m_AnchoredPosition: {x: -319.40002, y: 8}
+  m_SizeDelta: {x: -667.5, y: -7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &20798005
 MonoBehaviour:
@@ -992,8 +992,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _ease: 19
   _target: {fileID: 20798006}
-  _from: 0
-  _to: 999
+  _startCount: 0
   _duration: 3
 --- !u!114 &20798006
 MonoBehaviour:
@@ -1042,7 +1041,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 117.1
+  m_fontSize: 141.4
   m_fontSizeBase: 153.45
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -64846,8 +64845,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 66.5, y: 3.199997}
-  m_SizeDelta: {x: -480.3, y: -7}
+  m_AnchoredPosition: {x: 77.899994, y: 3.199997}
+  m_SizeDelta: {x: -503, y: -7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1380358257
 MonoBehaviour:
@@ -64896,7 +64895,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 63.75
+  m_fontSize: 77.4
   m_fontSizeBase: 153.45
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -64906,9 +64905,9 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 25.6
+  m_characterSpacing: 0
   m_wordSpacing: 0
-  m_lineSpacing: -32.7
+  m_lineSpacing: -30
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -85648,6 +85647,7 @@ MonoBehaviour:
   _openButton: {fileID: 1842224250}
   _exitButton: {fileID: 1759665918}
   _leaderboard: {fileID: 272134660}
+  _numberScaler: {fileID: 20798005}
 --- !u!225 &1841238364
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -96444,7 +96444,7 @@ MonoBehaviour:
   _target: {fileID: 2094500794}
   _duration: 2
   _startPixelsMultiplier: 0.01
-  _endPixelsMultiplier: 0.96
+  _endPixelsMultiplier: 1
   _ease: 12
 --- !u!114 &2094500794
 MonoBehaviour:
@@ -96475,7 +96475,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 0.96
+  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &2094500795
 CanvasRenderer:
   m_ObjectHideFlags: 0
