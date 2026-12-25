@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Scripts.UI.Items;
+using Game.Scripts.UI.TabContext;
 using UnityEngine;
 using UnityEngine.UI;
 using YG;
@@ -42,6 +43,7 @@ namespace Game.Scripts.UI.Genetic
         }
 
         [Header("Зависимости")]
+        [SerializeField] private TabView _view;
         [SerializeField] private GeneticElementSpawner _spawner;
         [SerializeField] private GeneticPreview _geneticPreview;
         [SerializeField] private GeneticScrollController _scrollController;
@@ -60,17 +62,20 @@ namespace Game.Scripts.UI.Genetic
             if (_scrollController)
                 _scrollController.OnCreatedStatCountChanged += SyncAdditions;
 
+            if(_view)
+                _view.Opened += OnGeneticMenuOpened;
+            
             if (_isInitialized)
-            {
                 RefreshAdditions();
-                RefreshIndicator();
-            }
         }
 
         private void OnDisable()
         {
             if (_scrollController)
                 _scrollController.OnCreatedStatCountChanged -= SyncAdditions;
+
+            if(_view)
+                _view.Opened -= OnGeneticMenuOpened;
         }
 
         public void Initialize()
@@ -78,7 +83,6 @@ namespace Game.Scripts.UI.Genetic
             if (_isInitialized)
             {
                 RefreshAdditions();
-                RefreshIndicator();
                 return;
             }
 
@@ -158,7 +162,6 @@ namespace Game.Scripts.UI.Genetic
             YG2.SaveProgress();
         }
 
-        
         private void CreateMissingSlots(
             AdditionCategory category,
             int firstStatIndex,
@@ -200,7 +203,6 @@ namespace Game.Scripts.UI.Genetic
                 CreateEmptySlot(category, statIndex);
             }
         }
-
 
         private bool IsRewardIndex(AdditionCategory category, int requiredStatCount)
         {
@@ -402,8 +404,6 @@ namespace Game.Scripts.UI.Genetic
 
             foreach (var category in _categories.Where(category => category != null))
                 RefreshCategory(category);
-
-            RefreshIndicator();
         }
 
         public IEnumerable<AdditionBar> GetAllBars()
@@ -423,10 +423,16 @@ namespace Game.Scripts.UI.Genetic
 
         private void RefreshIndicator()
         {
-            if (!_additionIndicator)
+            if (_additionIndicator)
+                _additionIndicator.Refresh(GetAllBars());
+        }
+
+        public void OnGeneticMenuOpened()
+        {
+            if (!_isInitialized)
                 return;
 
-            _additionIndicator.Refresh(GetAllBars());
+            RefreshIndicator();
         }
 
         public void OnStatUpgraded()
@@ -483,7 +489,6 @@ namespace Game.Scripts.UI.Genetic
 
                 RefreshCategory(category);
                 RebuildLayout(category);
-                RefreshIndicator();
 
                 YG2.SaveProgress();
 

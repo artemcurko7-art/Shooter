@@ -1,6 +1,6 @@
 {
-    "IdSavedStatCount": 0,
-    "Health": 1.0,
+    "IdSavedStatCount": 1,
+    "Health": 1.5,
     "Damage": 1.0,
     "Defence": 1.0,
     "Speed": 1.0,
@@ -9,22 +9,162 @@
     "Distance": 1.0,
     "Radius": 1.0,
     "Magnet": 1.0,
-    "SavedAdditions": [],
-    "TakenDailyGiftDays": [],
+    "SavedAdditions": [
+        {
+            "CategoryId": "Gem",
+            "RewardId": "2",
+            "Count": 1,
+            "IsClaimed": false,
+            "UnlockIndex": 0,
+            "RequiredStatCount": 1
+        },
+        {
+            "CategoryId": "Gem",
+            "RewardId": "2",
+            "Count": 2,
+            "IsClaimed": false,
+            "UnlockIndex": 3,
+            "RequiredStatCount": 4
+        },
+        {
+            "CategoryId": "Gem",
+            "RewardId": "2",
+            "Count": 1,
+            "IsClaimed": false,
+            "UnlockIndex": 6,
+            "RequiredStatCount": 7
+        },
+        {
+            "CategoryId": "Gem",
+            "RewardId": "2",
+            "Count": 1,
+            "IsClaimed": false,
+            "UnlockIndex": 9,
+            "RequiredStatCount": 10
+        },
+        {
+            "CategoryId": "Gem",
+            "RewardId": "2",
+            "Count": 4,
+            "IsClaimed": false,
+            "UnlockIndex": 12,
+            "RequiredStatCount": 13
+        },
+        {
+            "CategoryId": "Gem",
+            "RewardId": "2",
+            "Count": 5,
+            "IsClaimed": false,
+            "UnlockIndex": 15,
+            "RequiredStatCount": 16
+        },
+        {
+            "CategoryId": "Gem",
+            "RewardId": "2",
+            "Count": 3,
+            "IsClaimed": false,
+            "UnlockIndex": 18,
+            "RequiredStatCount": 19
+        },
+        {
+            "CategoryId": "Gold",
+            "RewardId": "1",
+            "Count": 5,
+            "IsClaimed": false,
+            "UnlockIndex": 0,
+            "RequiredStatCount": 1
+        },
+        {
+            "CategoryId": "Gold",
+            "RewardId": "1",
+            "Count": 5,
+            "IsClaimed": false,
+            "UnlockIndex": 2,
+            "RequiredStatCount": 3
+        },
+        {
+            "CategoryId": "Gold",
+            "RewardId": "1",
+            "Count": 5,
+            "IsClaimed": false,
+            "UnlockIndex": 4,
+            "RequiredStatCount": 5
+        },
+        {
+            "CategoryId": "Gold",
+            "RewardId": "1",
+            "Count": 20,
+            "IsClaimed": false,
+            "UnlockIndex": 6,
+            "RequiredStatCount": 7
+        },
+        {
+            "CategoryId": "Gold",
+            "RewardId": "1",
+            "Count": 5,
+            "IsClaimed": false,
+            "UnlockIndex": 8,
+            "RequiredStatCount": 9
+        },
+        {
+            "CategoryId": "Gold",
+            "RewardId": "1",
+            "Count": 5,
+            "IsClaimed": false,
+            "UnlockIndex": 10,
+            "RequiredStatCount": 11
+        },
+        {
+            "CategoryId": "Gold",
+            "RewardId": "1",
+            "Count": 60,
+            "IsClaimed": false,
+            "UnlockIndex": 12,
+            "RequiredStatCount": 13
+        },
+        {
+            "CategoryId": "Gold",
+            "RewardId": "1",
+            "Count": 5,
+            "IsClaimed": false,
+            "UnlockIndex": 14,
+            "RequiredStatCount": 15
+        },
+        {
+            "CategoryId": "Gold",
+            "RewardId": "1",
+            "Count": 5,
+            "IsClaimed": false,
+            "UnlockIndex": 16,
+            "RequiredStatCount": 17
+        },
+        {
+            "CategoryId": "Gold",
+            "RewardId": "1",
+            "Count": 40,
+            "IsClaimed": false,
+            "UnlockIndex": 18,
+            "RequiredStatCount": 19
+        }
+    ],
+    "TakenDailyGiftDays": [
+        2,
+        4
+    ],
     "TakenDailyGiftBoxes": [],
-    "TotalCollectedGifts": 0,
+    "TotalCollectedGifts": 2,
     "DailyGiftWeek": 202652,
     "GiftEndTime": 0,
-    "Energy": 4,
-    "NextEnergyRestoreTime": "2026-12-21T12:40:10.1617307Z",
+    "Energy": 5,
+    "NextEnergyRestoreTime": "",
     "OpenedAvatarIds": [
         "1",
         "2"
     ],
-    "SelectedAvatarId": "1",
+    "SelectedAvatarId": "2",
     "Nickname": "Player1",
     "Music": true,
-    "Sound": true,
+    "Sound": false,
     "Animation": true,
     "intExample": 5,
     "strExample": "Hello!",
@@ -34,5 +174,5 @@
         false,
         false
     ],
-    "idSave": 6
+    "idSave": 641
 }

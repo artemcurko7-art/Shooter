@@ -182,7 +182,7 @@ namespace Game.Scripts.UI.Genetic
             if (_openButton)
             {
                 _openButton.gameObject.SetActive(isStat);
-                _openButton.interactable = canUpgrade;
+                _openButton.enabled = canUpgrade;
                 _openButton.colors = StatusColors.GetColorBlock(canUpgrade);
             }
 
@@ -192,7 +192,7 @@ namespace Game.Scripts.UI.Genetic
 
                 var canTake = !isStat && additionBar && !additionBar.IsLocked && !additionBar.IsClaimed;
 
-                _takeButton.interactable = canTake;
+                _takeButton.enabled = canTake;
                 _takeButton.colors = StatusColors.GetColorBlock(canTake);
             }
 
@@ -281,13 +281,13 @@ namespace Game.Scripts.UI.Genetic
             if (_openButton)
             {
                 _openButton.gameObject.SetActive(true);
-                _openButton.interactable = true;
+                _openButton.enabled = true;
             }
 
             if (_takeButton)
             {
                 _takeButton.gameObject.SetActive(false);
-                _takeButton.interactable = true;
+                _takeButton.enabled = true;
             }
 
             if (_transition && _canvasGroup && _rectTransform)
@@ -318,7 +318,7 @@ namespace Game.Scripts.UI.Genetic
             var index = _statIndex;
 
             if (_openButton)
-                _openButton.interactable = false;
+                _openButton.enabled = false;
 
             _geneticSystem.IncreaseStat(type, index);
 
@@ -341,14 +341,14 @@ namespace Game.Scripts.UI.Genetic
                 return;
 
             if (_takeButton)
-                _takeButton.interactable = false;
+                _takeButton.enabled = false;
 
             var claimed = _additionSystem.ClaimAddition(_additionBar);
 
             if (!claimed)
             {
                 if (_takeButton)
-                    _takeButton.interactable = true;
+                    _takeButton.enabled = true;
 
                 return;
             }

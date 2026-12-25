@@ -8,33 +8,22 @@ namespace Game.Scripts.UI.Animation
     {
         [SerializeField] private Ease _ease = Ease.InOutExpo;
         [SerializeField] private TMP_Text _target;
-        [SerializeField] private int _from;
-        [SerializeField] private int _to = 999;
+        [SerializeField] private int _startCount = 0;
         [SerializeField] private float _duration = 3f;
 
-        private void OnEnable()
-        {
-            Animate();
-        }
-
-        private void Awake()
-        {
-            _from = 0;
-        }
-
-        public void Animate()
+        public void Animate(int endCount)
         {
             if (_target.text == null) return;
-            _target.text = _from.ToString();
+            _target.text = _startCount.ToString();
 
-            var currentValue = _from;
+            var currentValue = _startCount;
 
             DOTween.To(() => currentValue, value =>
                 {
                     currentValue = value;
                     _target.text = currentValue.ToString();
                 },
-                _to, _duration).SetEase(_ease);
+                endCount, _duration).SetEase(_ease);
         }
     }
 }
