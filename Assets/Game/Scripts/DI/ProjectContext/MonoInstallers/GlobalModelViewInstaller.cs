@@ -17,7 +17,8 @@ namespace Game.Scripts.DI.ProjectContext.MonoInstallers
             Container
                 .Bind<IGlobalLevelData>()
                 .To<GlobalLevelData>()
-                .AsSingle();
+                .AsSingle()
+                .NonLazy();
 
             Container
                 .BindInterfacesTo<GlobalLevel>()

@@ -10,12 +10,17 @@ namespace Game.Scripts.MV.GlobalLevelContext.Experience.View
         [SerializeField] private Slider _slider;
 
         private Sequence _sequence;
+        private int _value;
+        private int _maxValue;
         private bool _isAnimating;
         
         public event Action LevelUpAnimationCompleted;
 
         protected override void OnValueChanged(int value, int maxValue)
         {
+            _value = value;
+            _maxValue = maxValue;
+            
             if (_isAnimating)
                 return;
 
@@ -57,6 +62,8 @@ namespace Game.Scripts.MV.GlobalLevelContext.Experience.View
         {
             _isAnimating = false;
             LevelUpAnimationCompleted?.Invoke();
+            
+            _slider.value = _value / (float)_maxValue;
         }
     }
 }
