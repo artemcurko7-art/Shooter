@@ -4,18 +4,18 @@ using UnityEngine;
 
 namespace Game.Scripts.UI.Challenges
 {
-    [CreateAssetMenu(fileName = "AchieveData", menuName = "Data/AchieveData")]
-    public class AchievementData : ScriptableObject
+    [CreateAssetMenu(fileName = "ChallengesData", menuName = "Data/ChallengeData")]
+    public class ChallengesData : ScriptableObject
     {
-        public List<Achieve> Achieves = new();
+        public List<Challenge> Challenges = new();
 
         [Serializable]
-        public class Achieve
+        public class Challenge
         {
             public Sprite icon;
             public Color color;
-            public LocalizedName AchieveNameTranslations;
-            public LocalizedDescription AchieveDescriptionTranslations;
+            public LocalizedName ChallengeNameTranslations;
+            public LocalizedDescription ChallengeDescriptionTranslations;
             public bool isOpened;
 
             [Serializable]
@@ -38,10 +38,10 @@ namespace Game.Scripts.UI.Challenges
             {
                 return languageCode switch
                 {
-                    "ru" => AchieveNameTranslations.Ru,
-                    "en" => AchieveNameTranslations.En,
-                    "tr" => AchieveNameTranslations.Tr,
-                    _ => AchieveNameTranslations.En,
+                    "ru" => ChallengeNameTranslations.Ru,
+                    "en" => ChallengeNameTranslations.En,
+                    "tr" => ChallengeNameTranslations.Tr,
+                    _ => ChallengeNameTranslations.En,
                 };
             }
 
@@ -49,10 +49,10 @@ namespace Game.Scripts.UI.Challenges
             {
                 return languageCode switch
                 {
-                    "ru" => AchieveDescriptionTranslations.Ru,
-                    "en" => AchieveDescriptionTranslations.En,
-                    "tr" => AchieveDescriptionTranslations.Tr,
-                    _ => AchieveDescriptionTranslations.En,
+                    "ru" => ChallengeDescriptionTranslations.Ru,
+                    "en" => ChallengeDescriptionTranslations.En,
+                    "tr" => ChallengeDescriptionTranslations.Tr,
+                    _ => ChallengeDescriptionTranslations.En,
                 };
             }
         }

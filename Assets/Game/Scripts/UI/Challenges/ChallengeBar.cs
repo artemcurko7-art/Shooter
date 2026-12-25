@@ -8,7 +8,7 @@ using YG;
 
 namespace Game.Scripts.UI.Challenges
 {
-    public class AchieveBar : MonoBehaviour
+    public class ChallengeBar : MonoBehaviour
     {
         [Header("Ссылки")]
         [SerializeField] private Image _background;
@@ -89,40 +89,40 @@ namespace Game.Scripts.UI.Challenges
         }
 
         public void Init(
-            AchievementData.Achieve achieve,
+            ChallengesData.Challenge challenge,
             ScrollRect scrollRect,
             Action<RectTransform> onClicked,
             Action onExpandComplete = null,
             Action onCloseComplete = null)
         {
-            if (achieve == null)
+            if (challenge == null)
                 return;
 
             _onClicked = onClicked;
             _onExpandComplete = onExpandComplete;
             _onCloseComplete = onCloseComplete;
-            _isOpened = achieve.isOpened;
+            _isOpened = challenge.isOpened;
 
             if (scrollRect && scrollRect.content)
                 _layoutGroup = scrollRect.content.GetComponent<VerticalLayoutGroup>();
 
             if (_name)
-                _name.text = achieve.GetLocalizedName(YG2.lang);
+                _name.text = challenge.GetLocalizedName(YG2.lang);
 
             if (_icon)
-                _icon.sprite = achieve.icon;
+                _icon.sprite = challenge.icon;
 
             if (_background)
-                _background.color = achieve.color;
+                _background.color = challenge.color;
 
             if (_descriptionBackground)
             {
-                _descriptionBackground.color = achieve.color;
+                _descriptionBackground.color = challenge.color;
                 _descriptionBackground.gameObject.SetActive(false);
             }
 
             if (_description)
-                _description.text = achieve.GetLocalizedDescription(YG2.lang);
+                _description.text = challenge.GetLocalizedDescription(YG2.lang);
 
             if (_checkMark)
                 _checkMark.gameObject.SetActive(_isOpened);

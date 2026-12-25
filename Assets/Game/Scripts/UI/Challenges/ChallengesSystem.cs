@@ -7,13 +7,13 @@ using UnityEngine.UI;
 
 namespace Game.Scripts.UI.Challenges
 {
-    public class Achievements : Window
+    public class ChallengesSystem : Window
     {
-        private readonly List<AchieveBar> _bars = new();
+        private readonly List<ChallengeBar> _bars = new();
 
-        [SerializeField] private AchievementData _data;
-        [SerializeField] private AchieveBar _barPrefab;
-        [SerializeField] private TMP_Text _titleAchievesCount;
+        [SerializeField] private ChallengesData _data;
+        [SerializeField] private ChallengeBar _barPrefab;
+        [SerializeField] private TMP_Text _countText;
         [SerializeField] private ScrollRect _scrollRect;
         [SerializeField] private LayoutGroup _content;
         [SerializeField] private SmoothScroll _smoothScroll;
@@ -39,12 +39,12 @@ namespace Game.Scripts.UI.Challenges
 
         private void InitializeAchieves()
         {
-            if (_titleAchievesCount)
-                _titleAchievesCount.text = _data.Achieves.Count.ToString();
+            if (_countText)
+                _countText.text = _data.Challenges.Count.ToString();
 
             _bars.Clear();
 
-            foreach (var achieve in _data.Achieves)
+            foreach (var achieve in _data.Challenges)
             {
                 var bar = Instantiate(
                     _barPrefab,
@@ -84,7 +84,7 @@ namespace Game.Scripts.UI.Challenges
             if (!targetBar)
                 return;
 
-            var bar = targetBar.GetComponent<AchieveBar>();
+            var bar = targetBar.GetComponent<ChallengeBar>();
 
             if (!bar || bar.IsDescriptionExpanded)
                 return;
@@ -105,7 +105,7 @@ namespace Game.Scripts.UI.Challenges
             bar.Expand();
         }
 
-        private void OnExpandComplete(AchieveBar bar)
+        private void OnExpandComplete(ChallengeBar bar)
         {
             if (!bar || !bar.RectTransform)
                 return;
