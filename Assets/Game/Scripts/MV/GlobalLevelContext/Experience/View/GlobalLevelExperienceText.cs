@@ -11,12 +11,17 @@ namespace Game.Scripts.MV.GlobalLevelContext.Experience.View
         private Sequence _sequence;
         private bool _isAnimating;
         private int _currentValue;
+        private int _value;
+        private int _maxValue;
 
         protected override void OnValueChanged(int value, int maxValue)
         {
+            _value = value;
+            _maxValue = maxValue;
+            
             if (_isAnimating)
                 return;
-
+            
             if (value >= maxValue)
                 PlayLevelUpSequence(value, maxValue);
             else
@@ -83,6 +88,7 @@ namespace Game.Scripts.MV.GlobalLevelContext.Experience.View
         private void OnComplete()
         {
             _isAnimating = false;
+            _text.text = $"{_value} / {_maxValue}";
         }
     }
 }

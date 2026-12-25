@@ -30,7 +30,7 @@ namespace Game.Scripts.MV.GlobalLevelContext.Data
             var levels = _configs[FirstElement].Levels;
             
             for (int i = 0; i < levels.Length; i++)
-                _levels.Add(i, levels[i]);
+                _levels.Add(i + 1, levels[i]);
         }
     }
 }

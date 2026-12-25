@@ -3,6 +3,7 @@ using Game.Scripts.Factory;
 using Game.Scripts.MV.GlobalLevelContext.Data;
 using Game.Scripts.MV.GlobalLevelContext.Level.Model;
 using Game.Scripts.ResourceContext;
+using Game.Scripts.ResourceContext.Type;
 using Game.Scripts.Service.ResourceContext;
 using Game.Scripts.Service.Subscriber;
 using UnityEngine;
@@ -17,7 +18,9 @@ namespace Game.Scripts.MV.GlobalLevelContext.Upped
         private readonly IGlobalLevelData _levelData;
         private readonly IGlobalLevel _globalLevel;
         private readonly Transform _container;
-        private readonly List<ResourceView> _views = new();
+        private readonly Dictionary<ResourceType, ResourceView> _views = new();
+        private readonly Dictionary<ResourceType, int> _values = new();
+        private int count;
         
         public ResourceViewRewardDisplayLevelUpped(
             IResourceViewData viewData,
@@ -47,12 +50,26 @@ namespace Game.Scripts.MV.GlobalLevelContext.Upped
         
         private void OnValueChanged(int value)
         {
-            foreach (var resource in _levelData.Levels[value - 2].Resources) // временно value - 2 заменить
+            if (count < 3) // костыль исправить на код ревью
             {
-                int bonus = resource.Value;
+                count++;
+                return;
+            }
+            
+            foreach (var resource in _levelData.Levels[value - 1].Resources)
+            {
+                if (_values.TryAdd(resource.Type, 0))
+                {
+                    var view = _factory.Create(_viewData.Views[resource.Type], _container, resource.Value);
+                    _views.Add(resource.Type, view);
+                    _values[resource.Type] += resource.Value;
+                }
+                else
+                {
+                    _views[resource.Type].Initialize(_values[resource.Type] + resource.Value);
+                }
                 
-                _factory.Create(_viewData.Views[resource.Type], _container, bonus);
-                _data.Resources[resource.Type].Add(bonus);
+                _data.Resources[resource.Type].Add(resource.Value);
             }
         }
     }
