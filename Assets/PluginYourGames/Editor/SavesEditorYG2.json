@@ -149,10 +149,11 @@
     ],
     "TakenDailyGiftDays": [
         2,
-        4
+        4,
+        5
     ],
     "TakenDailyGiftBoxes": [],
-    "TotalCollectedGifts": 2,
+    "TotalCollectedGifts": 3,
     "DailyGiftWeek": 202652,
     "GiftEndTime": 0,
     "Energy": 5,
@@ -174,5 +175,5 @@
         false,
         false
     ],
-    "idSave": 641
+    "idSave": 650
 }

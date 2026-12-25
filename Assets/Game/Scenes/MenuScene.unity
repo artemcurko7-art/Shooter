@@ -28404,7 +28404,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
-  m_EffectDistance: {x: -10, y: -10}
+  m_EffectDistance: {x: -6, y: -5}
   m_UseGraphicAlpha: 1
 --- !u!1 &558991677
 GameObject:
@@ -60327,6 +60327,7 @@ GameObject:
   - component: {fileID: 1274527785}
   - component: {fileID: 1274527787}
   - component: {fileID: 1274527786}
+  - component: {fileID: 1274527788}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -60391,6 +60392,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1274527784}
   m_CullTransparentMesh: 1
+--- !u!114 &1274527788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1274527784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: -6, y: -5}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1275285997
 GameObject:
   m_ObjectHideFlags: 0
@@ -71445,6 +71461,7 @@ GameObject:
   - component: {fileID: 1487048644}
   - component: {fileID: 1487048646}
   - component: {fileID: 1487048645}
+  - component: {fileID: 1487048647}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -71509,6 +71526,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1487048643}
   m_CullTransparentMesh: 1
+--- !u!114 &1487048647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1487048643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: -6, y: -5}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1490394942
 GameObject:
   m_ObjectHideFlags: 0
@@ -73049,7 +73081,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
-  m_EffectDistance: {x: -10, y: -10}
+  m_EffectDistance: {x: -6, y: -5}
   m_UseGraphicAlpha: 1
 --- !u!1 &1536001027
 GameObject:
